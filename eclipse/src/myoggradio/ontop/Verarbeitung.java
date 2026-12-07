@@ -4,6 +4,8 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class Verarbeitung 
@@ -15,9 +17,9 @@ public class Verarbeitung
 		{
 			try
 			{
-				Thread.sleep(Parameter.sleeptime);
 				ArrayList<String> txt = topbatch();
 				topauswert(txt);
+				Thread.sleep(Parameter.sleeptime);
 			}
 			catch (Exception e)
 			{
@@ -28,6 +30,8 @@ public class Verarbeitung
 	}
 	public void topauswert(ArrayList<String> txt)
 	{
+		Postgres postgres = new Postgres();
+		Timestamp zeit = new Timestamp(System.currentTimeMillis());
 		boolean start = false;
 		boolean auswert = false;
 		int anzahl = 0;
@@ -64,21 +68,30 @@ public class Verarbeitung
 						smem = smem.replaceAll(",",".");
 						double mem = Double.parseDouble(smem);
 						String sbefehl = satz.substring(71,n);
-						Protokol.write(cpu + "/" + mem + "!" + suser + "#" + sbefehl);
+						if (cpu > 0.1)
+						{
+							Protokol.write(cpu + "/" + mem + "!" + suser + "#" + sbefehl);
+							postgres.insert(zeit,cpu,mem,suser,sbefehl);
+						}
 					}
 				}
 			}
 		}
+		postgres.close();
 	}
 	public ArrayList<String> topbatch()
 	{
 		ArrayList<String> erg = new ArrayList<String>();
 		ArrayList<String> cmds = new ArrayList<String>();
 		cmds.add("top");
-		cmds.add("-b");
-		cmds.add("-o");
-		cmds.add("+%CPU");
-		cmds.add("-n");
+		cmds.add("-b"); //Batch
+		cmds.add("-c"); //Vollstaendige Kommandos
+		cmds.add("-H"); //Zeigt Threads an
+		cmds.add("-w"); //Breite der Ausgabe
+		cmds.add("320"); //maximale Breite ist 512
+		cmds.add("-o"); //Sortiert
+		cmds.add("+%CPU"); //nach CPU absteigend
+		cmds.add("-n"); //Anzahl Ausfuehrungen
 		cmds.add("1");
 		ProcessBuilder pb = new ProcessBuilder(cmds);
 		try

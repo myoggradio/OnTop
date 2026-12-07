@@ -2,6 +2,10 @@ package myoggradio.ontop;
 
 public class Parameter 
 {
-	public static long sleeptime = 15000;
-	public static int maxanzahl = 5;
+	public static long sleeptime = 60000;
+	public static int maxanzahl = 30;
+	public static String pbenutzer = "ontop";
+	public static String ppasswort = "wirmonitoren";
+	public static String purl = "jdbc:postgresql://85.215.40.239:5432/ontop";
+	public static String pdriver = "org.postgresql.Driver";
 }

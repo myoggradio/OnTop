@@ -1,0 +1,80 @@
+package myoggradio.ontop;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.Timestamp;
+public class Postgres
+{
+	private String benutzer = null;
+	private String passwort = null;;
+	private String url = null;
+	private String driver = null;
+    private Connection con = null;
+    private PreparedStatement stmt = null;
+    public Postgres()
+    {
+   		benutzer = Parameter.pbenutzer;
+		passwort = Parameter.ppasswort;
+		url = Parameter.purl;
+		driver = Parameter.pdriver;
+     }
+    public void connect() 
+    {
+        if (con == null)
+        {
+            try
+            {
+                Class.forName(driver);
+                con = DriverManager.getConnection(url, benutzer, passwort);
+            } 
+            catch (Exception e) 
+            {
+                con = null;
+                Protokol.write("Postgres:connect:Exception:");
+                Protokol.write(e.toString());
+            }
+        }
+        return;
+    }
+    public void close()
+    {
+    	try
+    	{
+    		con.close();
+    	}
+    	catch (Exception e)
+    	{
+    		Protokol.write("Postgres:close:Exception:");
+    		Protokol.write(e.toString());
+    	}
+    }
+    public void insert(Timestamp zeit,double cpu,double mem,String benutzer,String befehl)
+    {
+    	if (con == null) connect();
+    	String sql = "insert into sammeln (";
+    	sql += " zeit";
+    	sql += ",cpu";
+    	sql += ",mem";
+    	sql += ",benutzer";
+    	sql += ",befehl";
+    	sql += ")";
+    	sql += " values (?,?,?,?,?)";
+        try 
+        {
+        	System.out.println(sql);
+            stmt = con.prepareStatement(sql);
+            stmt.setTimestamp(1,zeit);
+            stmt.setDouble(2,cpu);
+            stmt.setDouble(3,mem);
+            stmt.setString(4,benutzer);
+            stmt.setString(5,befehl);
+            stmt.executeUpdate();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            Protokol.write("Postgres:insert:Exception:");
+            Protokol.write(e.toString());
+        }
+    }
+}
