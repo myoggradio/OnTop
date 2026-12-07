@@ -1,0 +1,8 @@
+[Unit]
+Description=OnTop Java Monitor mit TOP als Datenquelle
+[Service]
+Type=simple
+ExecStart=/home/christian/git/OnTop/start.sh
+User=root
+WorkingDirectory=/home/christian/git/OnTop
+
