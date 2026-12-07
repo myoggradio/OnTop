@@ -43,6 +43,8 @@ public class Initialisieren
 			if (parm.equals("ppasswort")) Parameter.ppasswort = wert;
 			if (parm.equals("purl")) Parameter.purl = wert;
 			if (parm.equals("pdriver")) Parameter.pdriver = wert;
+			if (parm.equals("sleeptime")) Parameter.sleeptime = Integer.parseInt(wert);
+			if (parm.equals("maxanzahl")) Parameter.maxanzahl = Integer.parseInt(wert);
 		}
 	}
 }

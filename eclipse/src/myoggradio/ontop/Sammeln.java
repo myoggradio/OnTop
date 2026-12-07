@@ -69,7 +69,7 @@ public class Sammeln extends Thread
 						String sbefehl = satz.substring(71,n);
 						if (cpu > 0.1)
 						{
-							Protokol.write(cpu + "/" + mem + "!" + suser + "#" + sbefehl);
+							// Protokol.write(cpu + "/" + mem + "!" + suser + "#" + sbefehl);
 							postgres.insert(zeit,cpu,mem,suser,sbefehl);
 						}
 					}

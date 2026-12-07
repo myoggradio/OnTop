@@ -61,8 +61,7 @@ public class Postgres
     	sql += " values (?,?,?,?,?)";
         try 
         {
-        	System.out.println(sql);
-            stmt = con.prepareStatement(sql);
+        	stmt = con.prepareStatement(sql);
             stmt.setTimestamp(1,zeit);
             stmt.setDouble(2,cpu);
             stmt.setDouble(3,mem);
@@ -83,7 +82,7 @@ public class Postgres
     	String sql = "insert into tageswerte select current_date - 1,count(*),sum(cpu),benutzer,befehl from sammeln where date(zeit) = current_date - 1 group by benutzer,befehl";
         try 
         {
-        	System.out.println(sql);
+        	Protokol.write(sql);
             stmt = con.prepareStatement(sql);
             stmt.executeUpdate();
             stmt.close();
@@ -100,7 +99,7 @@ public class Postgres
     	String sql = "delete from tageswerte where zeit = current_date - 1";
         try 
         {
-        	System.out.println(sql);
+        	Protokol.write(sql);
             stmt = con.prepareStatement(sql);
             stmt.executeUpdate();
             stmt.close();
