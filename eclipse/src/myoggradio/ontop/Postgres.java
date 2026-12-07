@@ -77,4 +77,38 @@ public class Postgres
             Protokol.write(e.toString());
         }
     }
+    public void insert_select()
+    {
+    	if (con == null) connect();
+    	String sql = "insert into tageswerte select current_date - 1,count(*),sum(cpu),benutzer,befehl from sammeln where date(zeit) = current_date - 1 group by benutzer,befehl";
+        try 
+        {
+        	System.out.println(sql);
+            stmt = con.prepareStatement(sql);
+            stmt.executeUpdate();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            Protokol.write("Postgres:insert_select:Exception:");
+            Protokol.write(e.toString());
+        }
+    }
+    public void delete()
+    {
+    	if (con == null) connect();
+    	String sql = "delete from tageswerte where zeit = current_date - 1";
+        try 
+        {
+        	System.out.println(sql);
+            stmt = con.prepareStatement(sql);
+            stmt.executeUpdate();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            Protokol.write("Postgres:delete:Exception:");
+            Protokol.write(e.toString());
+        }
+    }
 }

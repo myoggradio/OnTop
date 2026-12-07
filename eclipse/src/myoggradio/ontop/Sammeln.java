@@ -5,12 +5,11 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-public class Verarbeitung 
+public class Sammeln extends Thread
 {
-	public void start()
+	public void run()
 	{
 		boolean ok = true;
 		while(ok)
@@ -23,7 +22,7 @@ public class Verarbeitung
 			}
 			catch (Exception e)
 			{
-				Protokol.write("Verarbeitung:start:Exception:");
+				Protokol.write("Verarbeitung:run:Exception:");
 				Protokol.write(e.toString());
 			}
 		}

@@ -4,7 +4,9 @@ public class Main {
 
 	public static void main(String[] args) 
 	{
-		Verarbeitung v = new Verarbeitung();
+		Sammeln v = new Sammeln();
 		v.start();
+		Tagesauswertung t = new Tagesauswertung();
+		t.start();
 	}
 }
