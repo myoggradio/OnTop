@@ -1,3 +1,4 @@
+#!/bin/bash
 ONTOP=/home/christian/git/OnTop/
 CLASSPATH=${CLASSPATH}:${ONTOP}/lib/ontop.jar
 CLASSPATH=${CLASSPATH}:${ONTOP}/lib/postgresql-42.2.18.jar
