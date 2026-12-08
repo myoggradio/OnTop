@@ -26,6 +26,7 @@ public class Postgres
             {
                 Class.forName(driver);
                 con = DriverManager.getConnection(url, benutzer, passwort);
+                con.setAutoCommit(true);
             } 
             catch (Exception e) 
             {
@@ -41,10 +42,23 @@ public class Postgres
     	try
     	{
     		con.close();
+    		con = null;
     	}
     	catch (Exception e)
     	{
     		Protokol.write("Postgres:close:Exception:");
+    		Protokol.write(e.toString());
+    	}
+    }
+    public void commit()
+    {
+    	try
+    	{
+    		con.commit();
+    	}
+    	catch (Exception e)
+    	{
+    		Protokol.write("Postgres:commit:Exception:");
     		Protokol.write(e.toString());
     	}
     }
