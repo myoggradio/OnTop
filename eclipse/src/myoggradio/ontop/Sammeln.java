@@ -86,6 +86,8 @@ public class Sammeln extends Thread
 		cmds.add("-b"); //Batch
 		cmds.add("-c"); //Vollstaendige Kommandos
 		cmds.add("-H"); //Zeigt Threads an
+		cmds.add("-d"); //Dauer in Sekunden
+		cmds.add("" + (Parameter.sleeptime / 1000));
 		cmds.add("-w"); //Breite der Ausgabe
 		cmds.add("320"); //maximale Breite ist 512
 		cmds.add("-o"); //Sortiert
