@@ -1,0 +1,88 @@
+package common;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import jakarta.servlet.ServletContext;
+public class Postgresql
+{
+	private Protokol protokol = new Protokol();
+	private String benutzer;
+	private String passwort;
+	private String url;
+	private String driver;
+    private Connection con = null;
+    private PreparedStatement stmt = null;
+    public Postgresql(ServletContext context)
+    {
+   		benutzer = context.getInitParameter("pbenutzer");
+		passwort = context.getInitParameter("ppasswort");
+		url = context.getInitParameter("purl");
+		driver = context.getInitParameter("pdriver");
+    }
+    public void connect() 
+    {
+        if (con == null)
+        {
+            try
+            {
+                Class.forName(driver);
+                con = DriverManager.getConnection(url, benutzer, passwort);
+                con.setAutoCommit(true);
+            } 
+            catch (Exception e) 
+            {
+                con = null;
+                protokol.write("Postgresql:connect:Exception:");
+                protokol.write(e.toString());
+            }
+        }
+        return;
+    }
+    public void close()
+    {
+    	try
+    	{
+    		con.close();
+    		con = null;
+    	}
+    	catch (Exception e)
+    	{
+    		protokol.write("Postgresql:close:Exception:");
+    		protokol.write(e.toString());
+    	}
+    }
+    public ArrayList<SatzTageswerte> selectTageswerteSummiert() 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
+        ResultSet rs = null;
+        String sql = "Select sum(cpu),sum(anzahl),benutzer,befehl";
+        sql += " from tageswerte";
+        sql += " group by benutzer,befehl";
+        sql += " order by sum(cpu) desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTageswerte satz = new SatzTageswerte();
+            	satz.setCpu(rs.getDouble(1));
+            	satz.setAnzahl(rs.getInt(2));
+            	satz.setBenutzer(rs.getString(3));
+            	satz.setBefehl(rs.getString(4));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTageswerteSummiert:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
+}

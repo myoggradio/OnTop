@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<web-app>
+ <servlet>
+  <servlet-name>TageswerteSummiertServlet</servlet-name>
+  <servlet-class>common.TageswerteSummiertServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TageswerteSummiertServlet</servlet-name>
+   <url-pattern>/tageswertesummiert.do</url-pattern>
+ </servlet-mapping>
+ <context-param>
+  <param-name>pbenutzer</param-name>
+  <param-value>ontop</param-value>
+ </context-param>
+ <context-param>
+  <param-name>ppasswort</param-name>
+  <param-value>wirmonitoren</param-value>
+ </context-param>
+ <context-param>
+  <param-name>purl</param-name>
+  <param-value>jdbc:postgresql://myoggradio.eu:5432/ontop</param-value>
+ </context-param>
+ <context-param>
+  <param-name>pdriver</param-name>
+  <param-value>org.postgresql.Driver</param-value>
+ </context-param>
+</web-app>
