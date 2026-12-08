@@ -67,7 +67,7 @@ public class Sammeln extends Thread
 						smem = smem.replaceAll(",",".");
 						double mem = Double.parseDouble(smem);
 						String sbefehl = satz.substring(71,n);
-						if (cpu > 0.1)
+						if (cpu > Parameter.mincpu)
 						{
 							// Protokol.write(cpu + "/" + mem + "!" + suser + "#" + sbefehl);
 							postgres.insert(zeit,cpu,mem,suser,sbefehl);

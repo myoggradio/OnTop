@@ -45,6 +45,7 @@ public class Initialisieren
 			if (parm.equals("pdriver")) Parameter.pdriver = wert;
 			if (parm.equals("sleeptime")) Parameter.sleeptime = Integer.parseInt(wert);
 			if (parm.equals("maxanzahl")) Parameter.maxanzahl = Integer.parseInt(wert);
+			if (parm.equals("mincpu")) Parameter.mincpu = Double.parseDouble(wert);
 		}
 	}
 }
