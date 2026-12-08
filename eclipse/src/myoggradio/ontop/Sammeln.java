@@ -18,7 +18,7 @@ public class Sammeln extends Thread
 			{
 				ArrayList<String> txt = topbatch();
 				topauswert(txt);
-				Thread.sleep(Parameter.sleeptime);
+				// Thread.sleep(Parameter.sleeptime); Entfaellt, da top schon wartet
 			}
 			catch (Exception e)
 			{
@@ -31,6 +31,8 @@ public class Sammeln extends Thread
 	{
 		Postgres postgres = new Postgres();
 		Timestamp zeit = new Timestamp(System.currentTimeMillis());
+		int anzahl_pid = 0;
+		int anzahl_insert = 0;
 		boolean start = false;
 		boolean auswert = false;
 		int anzahl = 0;
@@ -44,8 +46,12 @@ public class Sammeln extends Thread
 					String anfang = satz.substring(0,7);
 					if (anfang.equals("    PID"))
 					{
-						start = true;
-						auswert = true;
+						anzahl_pid++;
+						if (anzahl_pid == 2)
+						{
+							start = true;
+							auswert = true;
+						}
 						Protokol.write("Verarbeitung:topauswert:Start gefunden");
 					}
 				}
@@ -71,12 +77,14 @@ public class Sammeln extends Thread
 						{
 							// Protokol.write(cpu + "/" + mem + "!" + suser + "#" + sbefehl);
 							postgres.insert(zeit,cpu,mem,suser,sbefehl);
+							anzahl_insert++;
 						}
 					}
 				}
 			}
 		}
-		postgres.close();
+		if (anzahl_insert > 0) postgres.close();
+		Protokol.write("Sammeln:topauswert:Anzahl Insert: " + anzahl_insert);
 	}
 	public ArrayList<String> topbatch()
 	{
@@ -93,7 +101,7 @@ public class Sammeln extends Thread
 		cmds.add("-o"); //Sortiert
 		cmds.add("+%CPU"); //nach CPU absteigend
 		cmds.add("-n"); //Anzahl Ausfuehrungen
-		cmds.add("1");
+		cmds.add("2");
 		ProcessBuilder pb = new ProcessBuilder(cmds);
 		try
 		{
