@@ -42,7 +42,7 @@ input
  position:absolute;
  top: 0px;
  left: 0px;
- width: 600px;
+ width: 900px;
  height: 40px;
 }
 #navigation
@@ -82,5 +82,5 @@ input
 {
  position:absolute;
  top: 75px;
- left: 416px;
+ left: 716px;
 }

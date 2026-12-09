@@ -53,14 +53,14 @@ public class Postgresql
     		protokol.write(e.toString());
     	}
     }
-    public ArrayList<SatzSammeln> selectSammelnSummiert() 
+    public ArrayList<SatzSammeln> selectSammelnSummiert(int tage) 
     {
     	if (con == null) connect();
     	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
         ResultSet rs = null;
         String sql = "Select sum(cpu)/count(*),sum(mem)/count(*),count(*),benutzer,befehl";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date";
+        sql += " where date(zeit) = current_date - " + tage;
         sql += " group by benutzer,befehl";
         sql += " order by sum(cpu) desc";
         try 
@@ -92,7 +92,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
         ResultSet rs = null;
-        String sql = "Select sum(cpu)/sumj(anzahl),sum(anzahl),benutzer,befehl";
+        String sql = "Select sum(cpu)/sum(anzahl),sum(anzahl),benutzer,befehl";
         sql += " from tageswerte";
         sql += " group by benutzer,befehl";
         sql += " order by sum(cpu) desc";

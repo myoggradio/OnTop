@@ -17,8 +17,11 @@ public class SammelnSummiertServlet extends HttpServlet
     	req.setCharacterEncoding("UTF-8"); // Wichtig !!!
     	HttpSession session = req.getSession();
     	ServletContext context = this.getServletContext();
+    	String tage = req.getParameter("tage");
+    	if (tage == null) tage = "0";
+    	int tageminus = Integer.parseInt(tage);
     	Postgresql postgresql = new Postgresql(context);
-    	ArrayList<SatzSammeln> sammelnsummiert = postgresql.selectSammelnSummiert();
+    	ArrayList<SatzSammeln> sammelnsummiert = postgresql.selectSammelnSummiert(tageminus);
     	postgresql.close();
     	session.setAttribute("sammelnsummiert",sammelnsummiert);
    	   	resp.sendRedirect("sammelnsummiert.jsp");

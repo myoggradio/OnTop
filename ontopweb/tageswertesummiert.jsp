@@ -25,7 +25,7 @@
   out.println("<tr>");
   SatzTageswerte satz = saetze.get(i);
   double cpu = satz.getCpu();
-  out.println("<td>" + cpu + "</td>");
+  out.println("<td>" + Util.round(cpu) + "</td>");
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   String benutzer = satz.getBenutzer();

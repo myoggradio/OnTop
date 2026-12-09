@@ -18,6 +18,11 @@
  <img src="MyOggRadio.png" width="184" height="86"/>
 </div>
 <div id="mitte">
+<form action="sammelnsummiert.do">
+    <label for="tage">Heute - </label> 
+    <input type="text" name="tage" id="tage" maxlength="4">
+    <button type="submit">Senden</button>
+</form>
 <table>
 <%
  for (int i=0;i<saetze.size();i++)
@@ -25,9 +30,9 @@
   out.println("<tr>");
   SatzSammeln satz = saetze.get(i);
   double cpu = satz.getCpu();
-  out.println("<td>" + cpu + "</td>");
+  out.println("<td>" + Util.round(cpu) + "</td>");
   double mem = satz.getMem();
-  out.println("<td>" + mem + "</td>");
+  out.println("<td>" + Util.round(mem) + "</td>");
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   String benutzer = satz.getBenutzer();
