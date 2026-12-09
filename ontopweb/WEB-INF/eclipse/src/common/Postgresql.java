@@ -53,12 +53,46 @@ public class Postgresql
     		protokol.write(e.toString());
     	}
     }
+    public ArrayList<SatzSammeln> selectSammelnSummiert() 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select sum(cpu)/count(*),sum(mem)/count(*),count(*),benutzer,befehl";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date";
+        sql += " group by benutzer,befehl";
+        sql += " order by sum(cpu) desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setCpu(rs.getDouble(1));
+            	satz.setMem(rs.getDouble(2));
+            	satz.setAnzahl(rs.getInt(3));
+            	satz.setBenutzer(rs.getString(4));
+            	satz.setBefehl(rs.getString(5));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectSammelnSummiert:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzTageswerte> selectTageswerteSummiert() 
     {
     	if (con == null) connect();
     	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
         ResultSet rs = null;
-        String sql = "Select sum(cpu),sum(anzahl),benutzer,befehl";
+        String sql = "Select sum(cpu)/sumj(anzahl),sum(anzahl),benutzer,befehl";
         sql += " from tageswerte";
         sql += " group by benutzer,befehl";
         sql += " order by sum(cpu) desc";

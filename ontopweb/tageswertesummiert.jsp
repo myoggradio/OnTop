@@ -11,7 +11,8 @@
 %>
 <body>
 <div id="kopf" class="center">
-<h3>OnTopWeb # <% out.println(Version.getVersion()); %></h3>
+<h1>OnTopWeb # <% out.println(Version.getVersion()); %></h1>
+<h3>Tageswerte summiert</h3>
 </div>
 <div id="logo">
  <img src="MyOggRadio.png" width="184" height="86"/>

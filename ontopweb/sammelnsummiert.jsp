@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<%@ page import="common.*,java.util.*" %>
+<%@ page pageEncoding="UTF-8"%>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<link href="tageswertesummiert.css" rel="stylesheet" type="text/css" />
+</head>
+<%
+ ArrayList<SatzSammeln> saetze = (ArrayList<SatzSammeln>) session.getAttribute("sammelnsummiert");
+%>
+<body>
+<div id="kopf" class="center">
+<h1>OnTopWeb # <% out.println(Version.getVersion()); %></h1>
+<h3>Sammeln summiert (Heute)</h3>
+</div>
+<div id="logo">
+ <img src="MyOggRadio.png" width="184" height="86"/>
+</div>
+<div id="mitte">
+<table>
+<%
+ for (int i=0;i<saetze.size();i++)
+ {
+  out.println("<tr>");
+  SatzSammeln satz = saetze.get(i);
+  double cpu = satz.getCpu();
+  out.println("<td>" + cpu + "</td>");
+  double mem = satz.getMem();
+  out.println("<td>" + mem + "</td>");
+  int anzahl = satz.getAnzahl();
+  out.println("<td>" + anzahl + "</td>");
+  String benutzer = satz.getBenutzer();
+  out.println("<td>" + benutzer + "</td>");
+  out.println("<td></td></tr><tr>");
+  String befehl = satz.getBefehl();
+  out.println("<td colspan=5>" + befehl + "</td>");
+  out.println("</tr>");
+ }
+%>
+</table>
+</div>
+</body>
+</html>
