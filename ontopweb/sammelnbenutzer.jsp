@@ -42,5 +42,8 @@
 %>
 </table>
 </div>
+<div id="meldung">
+ <a href="impressum.jsp">Impressum</a>
+</div>
 </body>
 </html>

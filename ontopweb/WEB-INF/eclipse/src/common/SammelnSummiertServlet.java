@@ -19,6 +19,7 @@ public class SammelnSummiertServlet extends HttpServlet
     	ServletContext context = this.getServletContext();
     	String tage = req.getParameter("tage");
     	if (tage == null) tage = "0";
+    	if (tage.contentEquals("")) tage = "0";
     	int tageminus = Integer.parseInt(tage);
     	Postgresql postgresql = new Postgresql(context);
     	ArrayList<SatzSammeln> sammelnsummiert = postgresql.selectSammelnSummiert(tageminus);

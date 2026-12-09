@@ -17,5 +17,8 @@
 <a href="sammelnsummiert.do">Sammeln summiert (Heute)</a><br/>
 <a href="tageswertesummiert.do">Tageswerte summiert</a><br/>
 </div>
+<div id="meldung">
+ <a href="impressum.jsp">Impressum</a>
+</div>
 </body>
 </html>

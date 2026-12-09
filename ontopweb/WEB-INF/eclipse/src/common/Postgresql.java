@@ -56,18 +56,21 @@ public class Postgresql
     }
     public ArrayList<SatzSammeln> selectSammelnBenutzer(String benutzer,int tage) 
     {
+    	protokol.write("Postgresql:selectSammelnBenutzer:" + ">" + benutzer + "<>" + tage + "<");
+    	benutzer = benutzer.strip();
     	if (con == null) connect();
     	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
         ResultSet rs = null;
         String sql = "Select zeit,cpu,mem,benutzer,befehl";
         sql += " from sammeln";
         sql += " where date(zeit) = current_date - " + tage;
-        sql += " and benutzer = ?";
+        sql += " and benutzer = ? or benutzer = ?";
         sql += " order by zeit desc";
         try 
         {
             stmt = con.prepareStatement(sql);
 			stmt.setString(1,benutzer);
+			stmt.setString(2,benutzer + "+");
             rs = stmt.executeQuery();
             while (rs.next())
             {
