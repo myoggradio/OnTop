@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import jakarta.servlet.ServletContext;
 public class Postgresql
 {
-	private Protokol protokol = new Protokol();
+	private Protokol protokol = null;
 	private String benutzer;
 	private String passwort;
 	private String url;
@@ -16,6 +16,7 @@ public class Postgresql
     private PreparedStatement stmt = null;
     public Postgresql(ServletContext context)
     {
+    	protokol = new Protokol(context);
    		benutzer = context.getInitParameter("pbenutzer");
 		passwort = context.getInitParameter("ppasswort");
 		url = context.getInitParameter("purl");
@@ -52,6 +53,41 @@ public class Postgresql
     		protokol.write("Postgresql:close:Exception:");
     		protokol.write(e.toString());
     	}
+    }
+    public ArrayList<SatzSammeln> selectSammelnBenutzer(String benutzer,int tage) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select zeit,cpu,mem,benutzer,befehl";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date - " + tage;
+        sql += " and benutzer = ?";
+        sql += " order by zeit desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+			stmt.setString(1,benutzer);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setZeit(rs.getTimestamp(1));
+            	satz.setCpu(rs.getDouble(2));
+            	satz.setMem(rs.getDouble(3));
+            	satz.setBenutzer(rs.getString(4));
+            	satz.setBefehl(rs.getString(5));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectSammelnBenutzer:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
     }
     public ArrayList<SatzSammeln> selectSammelnSummiert(int tage) 
     {

@@ -24,6 +24,7 @@ public class SammelnSummiertServlet extends HttpServlet
     	ArrayList<SatzSammeln> sammelnsummiert = postgresql.selectSammelnSummiert(tageminus);
     	postgresql.close();
     	session.setAttribute("sammelnsummiert",sammelnsummiert);
+    	session.setAttribute("sammelntageminus",tageminus);
    	   	resp.sendRedirect("sammelnsummiert.jsp");
     }
     @Override
