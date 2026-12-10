@@ -27,7 +27,7 @@ OnTop besteht aus zwei Komponenten.
  Durch klicken auf diesen Link sieht man die Werte vom heutigen Tag. Man kann eine Anzahl von Tagen angeben, die man zur&uuml;ck gehen will. Angezeigt werden folgende Werte (in dieser Reihenfolge): 
  durchschnittliche cpu Nutzung pro gesammeltem Interval, durchschnittliche Memory Nutzung pro gesammeltem Intervall, Anzahl gesammelter Intervalle, ausf&uuml;hrendert Benutzer und in der folge Zeile ausgef&uuml;hrter Befehl.
  Der Befehl kann &uuml;ber 200 Zeichen haben. Das Feld Benutzer ist anklickbar. Es werden dann f&uuml;r den Benutzer alle Intervalle angezeigt, in denen er den minimalen CPU Verbrauch &uuml;berschritten hat.
- Angezeigt werden die Felder: Uhrzeit, CPU, Memory, Anzahl (immer 1), Benutzer und in der Folgezeile der Befehl.
+ Angezeigt werden die Felder: Uhrzeit, CPU, Memory, Anzahl (immer 1), Benutzer und in der Folgezeile der Befehl.<br/>
 (b) Tageswerte summiert<br/>
  Zeigt &uuml;ber alle Tage aufsummiert, den Verbrauch an. Die Felder durchschnittliche CPU, Anzahl Intervalle und Benutzer werden angezeigt. Das Feld Benutzer ist anklickbar. Es wird dann nach Befehl aufgeschl&uuml;sselt.
 </p>
