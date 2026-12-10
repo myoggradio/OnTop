@@ -131,13 +131,46 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
         ResultSet rs = null;
+        String sql = "Select sum(cpu)/sum(anzahl),sum(anzahl),benutzer";
+        sql += " from tageswerte";
+        sql += " group by benutzer";
+        sql += " order by sum(cpu) desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTageswerte satz = new SatzTageswerte();
+            	satz.setCpu(rs.getDouble(1));
+            	satz.setAnzahl(rs.getInt(2));
+            	satz.setBenutzer(rs.getString(3));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTageswerteSummiert:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
+    public ArrayList<SatzTageswerte> selectTagessummeBenutzer(String benutzer) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
+        ResultSet rs = null;
         String sql = "Select sum(cpu)/sum(anzahl),sum(anzahl),benutzer,befehl";
         sql += " from tageswerte";
+        sql += " where benutzer = ?";
         sql += " group by benutzer,befehl";
         sql += " order by sum(cpu) desc";
         try 
         {
             stmt = con.prepareStatement(sql);
+            stmt.setString(1,benutzer);
             rs = stmt.executeQuery();
             while (rs.next())
             {
@@ -153,7 +186,7 @@ public class Postgresql
         } 
         catch (Exception e) 
         {
-            protokol.write("Postgresql:selectTageswerteSummiert:Exception:");
+            protokol.write("Postgresql:selectTagessummeBenutzer:Exception:");
             protokol.write(e.toString());
         }
         return erg;

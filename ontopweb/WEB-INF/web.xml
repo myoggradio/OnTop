@@ -9,6 +9,14 @@
    <url-pattern>/tageswertesummiert.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TagessummeBenutzerServlet</servlet-name>
+  <servlet-class>common.TagessummeBenutzerServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TagessummeBenutzerServlet</servlet-name>
+   <url-pattern>/tagessummebenutzer.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>SammelnSummiertServlet</servlet-name>
   <servlet-class>common.SammelnSummiertServlet</servlet-class>
  </servlet>

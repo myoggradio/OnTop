@@ -29,10 +29,7 @@
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   String benutzer = satz.getBenutzer();
-  out.println("<td>" + benutzer + "</td>");
-  out.println("<td></td></tr><tr>");
-  String befehl = satz.getBefehl();
-  out.println("<td colspan=4>" + befehl + "</td>");
+  out.println("<td>" + "<a href=\"tagessummebenutzer.do?benutzer=" + benutzer + "\">" + benutzer + "</a></td>");
   out.println("</tr>");
  }
 %>
