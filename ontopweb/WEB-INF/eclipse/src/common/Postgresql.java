@@ -63,7 +63,7 @@ public class Postgresql
         String sql = "Select sum(cpu)/count(*),count(*),benutzer,extract(hour from zeit)";
         sql += " from sammeln";
         sql += " where date(zeit) = current_date - " + tage;
-        sql += " and benutzer = ? or benutzer = ?";
+        sql += " and (benutzer = ? or benutzer = ?)";
         sql += " group by benutzer,extract(hour from zeit)";
         sql += " order by benutzer,extract(hour from zeit) desc";
         try 
