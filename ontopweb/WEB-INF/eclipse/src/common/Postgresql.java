@@ -160,17 +160,19 @@ public class Postgresql
     public ArrayList<SatzTageswerte> selectTagessummeBenutzer(String benutzer) 
     {
     	if (con == null) connect();
+       	benutzer = benutzer.strip();
     	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
         ResultSet rs = null;
         String sql = "Select sum(cpu)/sum(anzahl),sum(anzahl),benutzer,befehl";
         sql += " from tageswerte";
-        sql += " where benutzer = ?";
+        sql += " where benutzer = ? or benutzer = ?";
         sql += " group by benutzer,befehl";
         sql += " order by sum(cpu) desc";
         try 
         {
             stmt = con.prepareStatement(sql);
             stmt.setString(1,benutzer);
+            stmt.setString(2,benutzer + "+");
             rs = stmt.executeQuery();
             while (rs.next())
             {
