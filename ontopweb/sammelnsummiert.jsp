@@ -25,6 +25,7 @@
 </form>
 <table>
 <%
+ out.println("<tr><th>CPU</th><th>Memory</th><th>Anzahl</th><th>Benutzer</th><th></th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
