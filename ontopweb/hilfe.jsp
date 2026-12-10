@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+<%@ page import="common.*,java.util.*" %>
+<%@ page pageEncoding="UTF-8"%>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<link href="tageswertesummiert.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="kopf" class="center">
+<h1>OnTopWeb # <% out.println(Version.getVersion()); %></h1>
+<h3>Hilfe</h3>
+</div>
+<div id="logo">
+ <img src="MyOggRadio.png" width="184" height="86"/>
+</div>
+<div id="mitte">
+<p>
+OnTop besteht aus zwei Komponenten.
+</p>
+<p>
+(1) Einem Java Batch, der als Linux Service permanent l&auml;uft und Daten sammelt. Diese werden in eine Postgresql Datenbank geschrieben.
+</p>
+<p>
+(2) Dieser Webanwendung, die Daten anzeigt. Es gibt hier zwei Einstiegspunkte.<br/>
+(a) Sammeln summiert (Heute)<br/>
+ Durch klicken auf diesen Link sieht man die Werte vom heutigen Tag. Man kann eine Anzahl von Tagen angeben, die man zur&uuml;ck gehen will. Angezeigt werden folgende Werte (in dieser Reihenfolge): 
+ durchschnittliche cpu Nutzung pro gesammeltem Interval, durchschnittliche Memory Nutzung pro gesammeltem Intervall, Anzahl gesammelter Intervalle, ausf&uuml;hrendert Benutzer und in der folge Zeile ausgef&uuml;hrter Befehl.
+ Der Befehl kann &uuml;ber 200 Zeichen haben. Das Feld Benutzer ist anklickbar. Es werden dann f&uuml;r den Benutzer alle Intervalle angezeigt, in denen er den minimalen CPU Verbrauch &uuml;berschritten hat.
+ Angezeigt werden die Felder: Uhrzeit, CPU, Memory, Anzahl (immer 1), Benutzer und in der Folgezeile der Befehl.
+(b) Tageswerte summiert<br/>
+ Zeigt &uuml;ber alle Tage aufsummiert, den Verbrauch an. Die Felder durchschnittliche CPU, Anzahl Intervalle und Benutzer werden angezeigt. Das Feld Benutzer ist anklickbar. Es wird dann nach Befehl aufgeschl&uuml;sselt.
+</p>
+</div>
+<div id="meldung">
+ <a href="impressum.jsp">Impressum</a>
+</div>
+</body>
+</html>

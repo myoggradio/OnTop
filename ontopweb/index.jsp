@@ -18,7 +18,7 @@
 <a href="tageswertesummiert.do">Tageswerte summiert</a><br/>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>
+ <a href="impressum.jsp">Impressum</a> <a href="hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>
