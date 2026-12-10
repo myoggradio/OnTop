@@ -54,7 +54,44 @@ public class Postgresql
     		protokol.write(e.toString());
     	}
     }
-    public ArrayList<SatzSammeln> selectSammelnBenutzer(String benutzer,int tage) 
+    public ArrayList<SatzSammeln> selectSammelnBenutzerStundenweise(String benutzer,int tage) 
+    {
+     	benutzer = benutzer.strip();
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select sum(cpu)/count(*),count(*),benutzer,extract(hour from zeit)";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date - " + tage;
+        sql += " and benutzer = ? or benutzer = ?";
+        sql += " group by benutzer,extract(hour from zeit)";
+        sql += " order by benutzer,extract(hour from zeit) desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+			stmt.setString(1,benutzer);
+			stmt.setString(2,benutzer + "+");
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setCpu(rs.getDouble(1));
+            	satz.setAnzahl(rs.getInt(2));
+            	satz.setBenutzer(rs.getString(3));
+            	satz.setBefehl(rs.getString(4));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectSammelnBenutzerStundenweise:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
+    public ArrayList<SatzSammeln> selectSammelnBenutzer(String benutzer,int tage,int stunde) 
     {
     	protokol.write("Postgresql:selectSammelnBenutzer:" + ">" + benutzer + "<>" + tage + "<");
     	benutzer = benutzer.strip();
@@ -64,13 +101,15 @@ public class Postgresql
         String sql = "Select zeit,cpu,mem,benutzer,befehl";
         sql += " from sammeln";
         sql += " where date(zeit) = current_date - " + tage;
-        sql += " and benutzer = ? or benutzer = ?";
+        sql += " and (benutzer = ? or benutzer = ?)";
+        sql += " and extract(hour from zeit) = ?";
         sql += " order by zeit desc";
         try 
         {
             stmt = con.prepareStatement(sql);
 			stmt.setString(1,benutzer);
 			stmt.setString(2,benutzer + "+");
+			stmt.setInt(3,stunde);
             rs = stmt.executeQuery();
             while (rs.next())
             {

@@ -32,6 +32,14 @@
    <servlet-name>SammelnBenutzerServlet</servlet-name>
    <url-pattern>/sammelnbenutzer.do</url-pattern>
  </servlet-mapping>
+ <servlet>
+  <servlet-name>SammelnBenutzerStundenweiseServlet</servlet-name>
+  <servlet-class>common.SammelnBenutzerStundenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>SammelnBenutzerStundenweiseServlet</servlet-name>
+   <url-pattern>/sammelnbenutzerstundenweise.do</url-pattern>
+ </servlet-mapping>
  <context-param>
   <param-name>pbenutzer</param-name>
   <param-value>ontop</param-value>
