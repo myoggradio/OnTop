@@ -91,6 +91,112 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzSammeln> selectSammelnStundeMinuteBenutzer(int tage,int stunde,int minute) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select zeit,cpu,mem,benutzer,befehl";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date - " + tage;
+        sql += " and extract(hour from zeit) = ?";
+        sql += " and extract(minute from zeit) = ?";
+        sql += " order by zeit desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setInt(1,stunde);
+            stmt.setInt(2,minute);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setZeit(rs.getTimestamp(1));
+            	satz.setCpu(rs.getDouble(2));
+            	satz.setMem(rs.getDouble(3));
+            	satz.setAnzahl(1);
+            	satz.setBenutzer(rs.getString(4));
+            	satz.setBefehl(rs.getString(5));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectSammelnStundeMinuteBenutzer:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
+    public ArrayList<SatzSammeln> selectSammelnStundeMinute(int tage,int stunde) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select sum(cpu)/count(*),max(mem),count(*),extract(minute from zeit)";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date - " + tage;
+        sql += " and extract(hour from zeit) = ?";
+        sql += " group by extract(minute from zeit)";
+        sql += " order by extract(minute from zeit) desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setInt(1,stunde);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setCpu(rs.getDouble(1));
+            	satz.setMem(rs.getDouble(2));
+            	satz.setAnzahl(rs.getInt(3));
+            	satz.setBefehl(stunde + ":" + rs.getString(4));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectSammelnStundeMinute:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
+    public ArrayList<SatzSammeln> selectSammelnStundenweise(int tage) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select sum(cpu)/count(*),max(mem),count(*),extract(hour from zeit)";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date - " + tage;
+        sql += " group by extract(hour from zeit)";
+        sql += " order by extract(hour from zeit) desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setCpu(rs.getDouble(1));
+            	satz.setMem(rs.getDouble(2));
+            	satz.setAnzahl(rs.getInt(3));
+            	satz.setBefehl(rs.getString(4));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectSammelnStundenweise:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzSammeln> selectSammelnBenutzer(String benutzer,int tage,int stunde) 
     {
     	protokol.write("Postgresql:selectSammelnBenutzer:" + ">" + benutzer + "<>" + tage + "<");

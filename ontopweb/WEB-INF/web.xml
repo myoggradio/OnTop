@@ -40,6 +40,30 @@
    <servlet-name>SammelnBenutzerStundenweiseServlet</servlet-name>
    <url-pattern>/sammelnbenutzerstundenweise.do</url-pattern>
  </servlet-mapping>
+ <servlet>
+  <servlet-name>SammelnStundenweiseServlet</servlet-name>
+  <servlet-class>common.SammelnStundenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>SammelnStundenweiseServlet</servlet-name>
+   <url-pattern>/sammelnstundenweise.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
+  <servlet-name>SammelnStundeMinuteServlet</servlet-name>
+  <servlet-class>common.SammelnStundeMinuteServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>SammelnStundeMinuteServlet</servlet-name>
+   <url-pattern>/sammelnstundeminute.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
+  <servlet-name>SammelnStundeMinuteBenutzerServlet</servlet-name>
+  <servlet-class>common.SammelnStundeMinuteBenutzerServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>SammelnStundeMinuteBenutzerServlet</servlet-name>
+   <url-pattern>/sammelnstundeminutebenutzer.do</url-pattern>
+ </servlet-mapping>
  <context-param>
   <param-name>pbenutzer</param-name>
   <param-value>ontop</param-value>

@@ -22,7 +22,7 @@ OnTop besteht aus zwei Komponenten.
 (1) Einem Java Batch, der als Linux Service permanent l&auml;uft und Daten sammelt. Diese werden in eine Postgresql Datenbank geschrieben.
 </p>
 <p>
-(2) Dieser Webanwendung, die Daten anzeigt. Es gibt hier zwei Einstiegspunkte.<br/>
+(2) Dieser Webanwendung, die Daten anzeigt. Es gibt hier drei Einstiegspunkte.<br/>
 (a) Sammeln summiert (Heute)<br/>
  Durch klicken auf diesen Link sieht man die Werte vom heutigen Tag. Man kann eine Anzahl von Tagen angeben, die man zur&uuml;ck gehen will. Angezeigt werden folgende Werte (in dieser Reihenfolge): 
  durchschnittliche cpu Nutzung pro gesammeltem Interval, durchschnittliche Memory Nutzung pro gesammeltem Intervall, Anzahl gesammelter Intervalle, ausf&uuml;hrendert Benutzer und in der folge Zeile ausgef&uuml;hrter Befehl.
@@ -30,7 +30,9 @@ OnTop besteht aus zwei Komponenten.
  Dann werden f&uuml;r den Benutzer alle Intervalle in dieser Stunde angezeigt, in denen er den minimalen CPU Verbrauch &uuml;berschritten hat.
  Angezeigt werden die Felder: Uhrzeit, CPU, Memory, Anzahl (immer 1), Benutzer und in der Folgezeile der Befehl.<br/>
 (b) Tageswerte summiert<br/>
- Zeigt &uuml;ber alle Tage aufsummiert, den Verbrauch an. Die Felder durchschnittliche CPU, Anzahl Intervalle und Benutzer werden angezeigt. Das Feld Benutzer ist anklickbar. Es wird dann nach Befehl aufgeschl&uuml;sselt.
+ Zeigt &uuml;ber alle Tage aufsummiert, den Verbrauch an. Die Felder durchschnittliche CPU, Anzahl Intervalle und Benutzer werden angezeigt. Das Feld Benutzer ist anklickbar. Es wird dann nach Befehl aufgeschl&uuml;sselt.<br/>
+ (c) Sammeln stundenweise (Heute)<br/>
+ Hier wird die CPU Last nach Zeit aufgeschl&uuml;sselt. Es werden nur Intervlle angezeigt, in denen von mindestens einer Task die minimalen CPU Wert &uuml;berschritten wurden.
 </p>
 </div>
 <div id="meldung">
