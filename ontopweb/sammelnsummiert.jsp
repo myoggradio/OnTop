@@ -8,6 +8,9 @@
 </head>
 <%
  ArrayList<SatzSammeln> saetze = (ArrayList<SatzSammeln>) session.getAttribute("sammelnsummiert");
+ int tageminus = 0;
+ Object obj = session.getAttribute("sammelntageminus");
+ if (obj != null) tageminus = (int)obj;
 %>
 <body>
 <div id="kopf" class="center">
@@ -20,7 +23,7 @@
 <div id="mitte">
 <form action="sammelnsummiert.do">
     <label for="tage">Heute - </label> 
-    <input type="text" name="tage" id="tage" maxlength="4">
+    <input type="text" name="tage" id="tage" maxlength="4" value="<% out.println("" + tageminus); %>">
     <button type="submit">Senden</button>
 </form>
 <table>
