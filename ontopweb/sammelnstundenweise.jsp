@@ -37,7 +37,7 @@
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   String stunde = satz.getBefehl();
-  out.println("<td><a href=\"sammelnstundeminute.do?stunde=" + stunde + "\">" + stunde + "</a></td>");
+  out.println("<td><a href=\"sammelnstundeminute.do?stunde=" + stunde + "\">" + Util.format(Integer.parseInt(stunde),2) + "</a></td>");
   out.println("</tr>");
  }
 %>

@@ -32,7 +32,7 @@
   String benutzer = satz.getBenutzer();
   String stunde = satz.getBefehl();
   out.println("<td><a href=\"sammelnbenutzer.do?benutzer=" + benutzer + "&stunde=" + stunde + "\">" + benutzer + "</a></td>");
-  out.println("<td>" + stunde + "</td>");
+  out.println("<td>" + Util.format(Integer.parseInt(stunde),2) + "</td>");
   out.println("</tr>");
  }
 %>

@@ -10,4 +10,13 @@ public class Util
 		nf.setMaximumFractionDigits(1); 
 		return nf.format(d);
 	}
+	public static String format(int i,int n)
+	{
+		String erg = "" + i;
+		while (erg.length() < n)
+		{
+			erg = "0" + erg;
+		}
+		return erg;
+	}
 }

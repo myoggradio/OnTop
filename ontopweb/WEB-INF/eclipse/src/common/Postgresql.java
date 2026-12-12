@@ -151,7 +151,7 @@ public class Postgresql
             	satz.setCpu(rs.getDouble(1));
             	satz.setMem(rs.getDouble(2));
             	satz.setAnzahl(rs.getInt(3));
-            	satz.setBefehl(stunde + ":" + rs.getString(4));
+            	satz.setBefehl(stunde + ":" + Util.format(rs.getInt(4),2));
             	erg.add(satz);
             }
             rs.close();
