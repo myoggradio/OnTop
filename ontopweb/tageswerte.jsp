@@ -33,6 +33,9 @@
   out.println("<td>" + anzahl + "</td>");
   String benutzer = satz.getBenutzer();
   out.println("<td>" + benutzer + "</a></td>");
+  out.println("</tr><tr>");
+  String befehl = satz.getBefehl();
+  out,println("<td colspan=\"5\">" + befehl + "</td>");
   out.println("</tr>");
  }
 %>
