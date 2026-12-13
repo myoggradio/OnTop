@@ -19,6 +19,7 @@ Der Datenbank User ontop ist anzulegen, der diese Tabellen lesen und schreiben m
 start.ini ist anzupassen.
 ppasswort ist das Passwort des Postgresql User.
 purl muss auf die Postgresql Datenbank zeigen.
+Das bedeutet myoggradio.eu ist durch z.B.: localhost zu ersetzen, wenn Tomcat und Postgresql auf demselben Server laufen.
 Alle anderen Parameter brauchen nicht agepasst zu werden.
 top.service ist nach /etc/systemd/system/ontop.service zu kopieren.
 Mit "systemctl start ontop" ist der Service nach jedem BOOT Vorgang neu zu starten.
