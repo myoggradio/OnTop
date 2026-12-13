@@ -72,6 +72,14 @@
    <servlet-name>MemoryTop10Servlet</servlet-name>
    <url-pattern>/memorytop10.do</url-pattern>
  </servlet-mapping>
+ <servlet>
+  <servlet-name>CpuTop10Servlet</servlet-name>
+  <servlet-class>common.CpuTop10Servlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>CpuTop10Servlet</servlet-name>
+   <url-pattern>/cputop10.do</url-pattern>
+ </servlet-mapping>
  <context-param>
   <param-name>pbenutzer</param-name>
   <param-value>ontop</param-value>

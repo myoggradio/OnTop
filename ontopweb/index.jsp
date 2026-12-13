@@ -18,6 +18,7 @@
 <a href="tageswertesummiert.do">Tageswerte summiert</a><br/>
 <a href="sammelnstundenweise.do">Sammeln stundenweise (Heute)</a><br/>
 <a href="memorytop10.do">Memory Top 10 (Heute)</a><br/>
+<a href="cputop10.do">CPU Top 10 (Heute)</a><br/>
 </div>
 <div id="meldung">
  <a href="impressum.jsp">Impressum</a> <a href="hilfe.jsp">Hilfe</a>
