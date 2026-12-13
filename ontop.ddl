@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict xKqE5ghdfVCfQEQsCHfHuwvbDhjgUaiVYpdjBcpc4sPctADasklfaD2cl09Mrnr
+\restrict BzkjzDfydb0WQ9wxyapJIiCdPYMnMpHq3mXGciOVruL0DNyrYGAa7SgyzHjAMDM
 
--- Dumped from database version 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
--- Dumped by pg_dump version 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+-- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
+-- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -37,21 +37,6 @@ CREATE TABLE public.sammeln (
 
 
 ALTER TABLE public.sammeln OWNER TO postgres;
-
---
--- Name: smmeln; Type: TABLE; Schema: public; Owner: postgres
---
-
-CREATE TABLE public.smmeln (
-    zeit timestamp without time zone NOT NULL,
-    cpu double precision NOT NULL,
-    mem double precision NOT NULL,
-    benutzer character(8) NOT NULL,
-    befehl character varying(255) NOT NULL
-);
-
-
-ALTER TABLE public.smmeln OWNER TO postgres;
 
 --
 -- Name: tageswerte; Type: TABLE; Schema: public; Owner: postgres
@@ -93,5 +78,5 @@ GRANT ALL ON TABLE public.tageswerte TO ontop;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict xKqE5ghdfVCfQEQsCHfHuwvbDhjgUaiVYpdjBcpc4sPctADasklfaD2cl09Mrnr
+\unrestrict BzkjzDfydb0WQ9wxyapJIiCdPYMnMpHq3mXGciOVruL0DNyrYGAa7SgyzHjAMDM
 
