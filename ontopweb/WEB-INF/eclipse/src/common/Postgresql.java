@@ -353,7 +353,7 @@ public class Postgresql
         {
             stmt = con.prepareStatement(sql);
             stmt.setString(1, benutzer);
-            stmt.setString(1,benutzer + "+");
+            stmt.setString(2,benutzer + "+");
             rs = stmt.executeQuery();
             while (rs.next())
             {
