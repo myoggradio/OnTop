@@ -26,7 +26,7 @@ public class CpuTop10Servlet extends HttpServlet
     	postgresql.close();
     	session.setAttribute("cputop10",memorytop10);
     	session.setAttribute("cputop10tageminus",tageminus);
-   	   	resp.sendRedirect("memorytop10.jsp");
+   	   	resp.sendRedirect("cputop10.jsp");
     }
     @Override
     public void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException 
