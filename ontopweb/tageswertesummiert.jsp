@@ -28,7 +28,8 @@
   double cpu = satz.getCpu();
   out.println("<td>" + Util.round(cpu) + "</td>");
   int anzahl = satz.getAnzahl();
-  out.println("<td>" + anzahl + "</td>");
+  // out.println("<td>" + anzahl + "</td>");
+  out.println("<td>" + "<a href=\"tageswerte.do?benutzer=" + benutzer + "\">" + anzahl + "</a></td>");
   String benutzer = satz.getBenutzer();
   out.println("<td>" + "<a href=\"tagessummebenutzer.do?benutzer=" + benutzer + "\">" + benutzer + "</a></td>");
   out.println("</tr>");

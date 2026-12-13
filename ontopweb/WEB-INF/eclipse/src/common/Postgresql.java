@@ -339,6 +339,41 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzTageswerte> selectTageswerte(String benutzer) 
+    {
+    	benutzer = benutzer.strip();
+    	if (con == null) connect();
+    	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
+        ResultSet rs = null;
+        String sql = "Select zeit,cpu,anzahl,benutzer,befehl";
+        sql += " from tageswerte";
+        sql += " where (benutzer = ? or benutzer = ?)";
+        sql += " order by zeit desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setString(1, benutzer);
+            stmt.setString(1,benutzer + "+");
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTageswerte satz = new SatzTageswerte();
+            	satz.setZeit(rs.getDate(1));
+            	satz.setCpu(rs.getDouble(2));
+            	satz.setAnzahl(rs.getInt(3));
+            	satz.setBenutzer(rs.getString(4));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTageswerte:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzTageswerte> selectTageswerteSummiert() 
     {
     	if (con == null) connect();
