@@ -22,7 +22,7 @@ OnTop besteht aus zwei Komponenten.
 (1) Einem Java Batch, der als Linux Service permanent l&auml;uft und Daten sammelt. Diese werden in eine Postgresql Datenbank geschrieben.
 </p>
 <p>
-(2) Dieser Webanwendung, die Daten anzeigt. Es gibt hier vier Einstiegspunkte.<br/>
+(2) Dieser Webanwendung, die Daten anzeigt. Es gibt hier f&uumlnf Einstiegspunkte.<br/>
 (a) Sammeln summiert (Heute)<br/>
  Durch klicken auf diesen Link sieht man die Werte vom heutigen Tag. Man kann eine Anzahl von Tagen angeben, die man zur&uuml;ck gehen will. Angezeigt werden folgende Werte (in dieser Reihenfolge): 
  durchschnittliche cpu Nutzung pro gesammeltem Interval, durchschnittliche Memory Nutzung pro gesammeltem Intervall, Anzahl gesammelter Intervalle, ausf&uuml;hrendert Benutzer und in der folge Zeile ausgef&uuml;hrter Befehl.
@@ -35,6 +35,8 @@ OnTop besteht aus zwei Komponenten.
  Hier wird die CPU Last nach Zeit aufgeschl&uuml;sselt. Es werden nur Intervlle angezeigt, in denen von mindestens einer Task die minimalen CPU Wert &uuml;berschritten wurden.<br/>
  (d) Memory Top 10 (Heute)<br/>
  Da gibt es nicht viel zu sagen. Es werden die zehn gr&ouml;&szlig;ten Memory Verbraucher am Tag angezeigt.<br/>
+ (e) CPU Top 10 (Heute)<br/>
+ Auch hier: Es werden die zehn gr&ouml;&szlig;ten CPU Verbraucher am Tag angezeigt.<br/>
 </p>
 </div>
 <div id="meldung">
