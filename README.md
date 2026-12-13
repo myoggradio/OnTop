@@ -16,6 +16,7 @@ Es muss eine Datenbank namens ontop angelegt werden.
 Die Tabellen aus ontop.ddl sind anzulegen
 Ein Datenbank User ist anzulegen, der diese Tabellen lesen und schreiben muss.
 (C) Sammel Task
+start.ini ist anzupassen.
 top.service ist nach /etc/systemd/system/ontop.service zu kopieren.
 Mit "systemctl start ontop" ist der Service nach jedem BOOT Vorgang neu zu starten.
 (D) Webanwendung (TOMCAT)
