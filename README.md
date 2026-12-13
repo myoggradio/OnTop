@@ -14,13 +14,17 @@ TOP ohne Anpassungen
 Als erstes ist der Postgresql Teil zu erledigen.
 Es muss eine Datenbank namens ontop angelegt werden.
 Die Tabellen aus ontop.ddl sind anzulegen
-Ein Datenbank User ist anzulegen, der diese Tabellen lesen und schreiben muss.
+Der Datenbank User ontop ist anzulegen, der diese Tabellen lesen und schreiben muss.
 (C) Sammel Task
 start.ini ist anzupassen.
+ppasswort ist das Passwort des Postgresql User.
+purl muss auf die Postgresql Datenbank zeigen.
+Alle anderen Parameter brauchen nicht agepasst zu werden.
 top.service ist nach /etc/systemd/system/ontop.service zu kopieren.
 Mit "systemctl start ontop" ist der Service nach jedem BOOT Vorgang neu zu starten.
 (D) Webanwendung (TOMCAT)
 In ontopweb/WEB-INF/web.xml sind die Context Parameter anzupassen.
+Und zwar ppasswort und purl.
 Der Order ontopweb ist in das webapps Verzeichnis des TOMCAT Servers zu kopieren.
 TOMCAT ist neu zu starten.
 
