@@ -54,6 +54,53 @@ public class Postgresql
     		protokol.write(e.toString());
     	}
     }
+    public String TageswerteAktualisieren()
+    {
+    	String erg = "";
+      	erg += delete_Tageswerte() + "<br/>";
+    	erg += insert_Tageswerte() + "<br/>";
+    	return erg;
+    }
+    public String insert_Tageswerte()
+    {
+    	String erg = "";
+    	if (con == null) connect();
+    	String sql = "insert into tageswerte select current_date - 1,count(*),sum(cpu),benutzer,befehl from sammeln where date(zeit) = current_date - 1 group by benutzer,befehl";
+        try 
+        {
+        	stmt = con.prepareStatement(sql);
+            int anzahl = stmt.executeUpdate();
+            stmt.close();
+            erg = "Anzahl S&auml;tze inserted: " + anzahl;
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgres:insert_select:Exception:");
+            protokol.write(e.toString());
+            erg = e.toString();
+        }
+        return erg;
+    }
+    public String delete_Tageswerte()
+    {
+    	String erg = "";
+    	if (con == null) connect();
+    	String sql = "delete from tageswerte where zeit = current_date - 1";
+        try 
+        {
+        	stmt = con.prepareStatement(sql);
+            int anzahl = stmt.executeUpdate();
+            stmt.close();
+            erg = "Anzahl S&auml;tze deleted: " + anzahl;
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgres:delete:Exception:");
+            protokol.write(e.toString());
+            erg = e.toString();
+        }
+        return erg;
+    }
     public String deleteOldData() 
     {
     	if (con == null) connect();

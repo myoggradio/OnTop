@@ -15,6 +15,7 @@
 </div>
 <div id="mitte">
 <a href="altedatenloeschen.do">Alte Daten l&ouml;schen (&Auml;lter 1 Jahr)</a><br/>
+<a href="tageswerteaktualisieren.do">Tageswerte aktualisieren (f&uuml;r ungeduldige)</a><br/>
 </div>
 <div id="meldung">
  <a href="impressum.jsp">Impressum</a> 
