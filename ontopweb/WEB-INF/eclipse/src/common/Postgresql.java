@@ -271,6 +271,40 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzSammeln> selectMemoryTop10(int tage) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select zeit,cpu,mem,benutzer,befehl";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date - " + tage;
+        sql += " order by mem desc";
+        sql += " limit 10";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setZeit(rs.getTimestamp(1));
+            	satz.setCpu(rs.getDouble(2));
+            	satz.setMem(rs.getDouble(3));
+            	satz.setBenutzer(rs.getString(4));
+            	satz.setBefehl(rs.getString(5));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectMemoryTop10:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzTageswerte> selectTageswerteSummiert() 
     {
     	if (con == null) connect();

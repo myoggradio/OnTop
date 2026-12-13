@@ -57,12 +57,12 @@
    <url-pattern>/sammelnstundeminute.do</url-pattern>
  </servlet-mapping>
  <servlet>
-  <servlet-name>SammelnStundeMinuteBenutzerServlet</servlet-name>
-  <servlet-class>common.SammelnStundeMinuteBenutzerServlet</servlet-class>
+  <servlet-name>MemoryTop10Servlet</servlet-name>
+  <servlet-class>common.MemoryTop10Servlet</servlet-class>
  </servlet>
  <servlet-mapping>
-   <servlet-name>SammelnStundeMinuteBenutzerServlet</servlet-name>
-   <url-pattern>/sammelnstundeminutebenutzer.do</url-pattern>
+   <servlet-name>MemoryTop10Servlet</servlet-name>
+   <url-pattern>/memorytop10.do</url-pattern>
  </servlet-mapping>
  <context-param>
   <param-name>pbenutzer</param-name>
