@@ -362,6 +362,7 @@ public class Postgresql
             	satz.setCpu(rs.getDouble(2));
             	satz.setAnzahl(rs.getInt(3));
             	satz.setBenutzer(rs.getString(4));
+            	satz.setBefehl(rs.getString(5));
             	erg.add(satz);
             }
             rs.close();
