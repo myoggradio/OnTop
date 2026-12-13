@@ -54,6 +54,30 @@ public class Postgresql
     		protokol.write(e.toString());
     	}
     }
+    public String deleteOldData() 
+    {
+    	if (con == null) connect();
+    	String msg = "Anzahl geloeschter Saetze: ";
+        String sql1 = "delete from sammeln where date(zeit) < current_date - 366";
+        String sql2 = "delete from tageswerte where zeit < current_date - 366";
+        try 
+        {
+            stmt = con.prepareStatement(sql1);
+            int anzahl1 = stmt.executeUpdate();
+            msg = msg + anzahl1;
+            stmt = con.prepareStatement(sql2);
+            int anzahl2 = stmt.executeUpdate();
+            msg = msg + " + " + anzahl2;
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:deleteOldData:Exception:");
+            protokol.write(e.toString());
+            msg = "Postgresql:deleteOldData:Exception:" + e.toString();
+        }
+        return msg;
+    }
     public ArrayList<SatzSammeln> selectSammelnBenutzerStundenweise(String benutzer,int tage) 
     {
      	benutzer = benutzer.strip();

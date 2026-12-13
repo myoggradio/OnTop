@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <web-app>
  <servlet>
+  <servlet-name>AlteDatenLoeschenServlet</servlet-name>
+  <servlet-class>common.AlteDatenLoeschenServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>AlteDatenLoeschenServlet</servlet-name>
+   <url-pattern>/altedatenloeschen.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TageswerteServlet</servlet-name>
   <servlet-class>common.TageswerteServlet</servlet-class>
  </servlet>
