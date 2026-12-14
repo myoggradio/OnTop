@@ -1,0 +1,8 @@
+<filter>
+ <filter-name>MessFilter</filter-name>
+ <filter-class>eu.myoggradio.ontop.MessFilter</filter-class>
+</filter>
+<filter-mapping>
+ <filter-name>MessFilter</filter-name>
+ <url-pattern>/*</url-pattern>
+</filter-mapping>
