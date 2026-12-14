@@ -4,7 +4,7 @@ public class Main {
 
 	public static void main(String[] args) 
 	{
-		Protokol.write("Version 0.10 - 14.12.2026");
+		Protokol.write("Version 0.11 - 14.12.2026");
 		if (args.length == 1)
 		{
 			Initialisieren i = new Initialisieren(args[0]);

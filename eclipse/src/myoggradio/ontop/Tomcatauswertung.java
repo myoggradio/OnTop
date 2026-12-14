@@ -15,6 +15,7 @@ public class Tomcatauswertung extends Thread
 			try
 			{
 				Postgres postgres = new Postgres();
+				long inserted = 0;
 				File dir = new File(Parameter.fileprefix);
 				File[] files = dir.listFiles();
 				for (int i=0;i<files.length;i++)
@@ -65,6 +66,7 @@ public class Tomcatauswertung extends Thread
 												String pfad = worte[3];
 												try
 												{
+													inserted++;
 													postgres.insertTomcatRaw(datum,idauer,pfad);
 												}
 												catch (Exception e)
@@ -90,7 +92,8 @@ public class Tomcatauswertung extends Thread
 						}
 					}
 				}
-				postgres.close();
+				if (inserted > 0) postgres.close();
+				Protokol.write("Tomcatauswertung:inserted:" + inserted);
 				Thread.sleep(1000 * 60 * 60); // Eine Stunde schlafen
 			}
 			catch (Exception e)
