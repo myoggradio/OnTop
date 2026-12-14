@@ -20,7 +20,7 @@
 <div id="mitte">
 <table>
 <%
- out.println("<tr><th>Zeit</th><th>CPU</th><th>Anzahl</th><th>Benutzer</th></tr>");
+ out.println("<tr><th>Zeit</th><th>SUM(CPU)</th><th>Anzahl</th><th>Benutzer</th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
