@@ -4,6 +4,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 public class MessFilter implements Filter
 {
+	private String fileprefix = null;
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException 
 	{
 		Protokol protokol = new Protokol();
@@ -13,6 +14,10 @@ public class MessFilter implements Filter
 		chain.doFilter(request, response);  
 		long ende = System.currentTimeMillis();
 		long dauer = ende - anfang;
-		if (dauer > 50) protokol.write("MessFilter:" + dauer + ":" + pfad);
+		if (dauer > 50) protokol.write("MessFilter:" + dauer + ":" + pfad,fileprefix);
+	}
+	public void init(FilterConfig config)
+	{
+		fileprefix = config.getInitParameter("fileprefix");
 	}
 }

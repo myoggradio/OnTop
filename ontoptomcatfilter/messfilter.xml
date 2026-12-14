@@ -1,6 +1,10 @@
 <filter>
  <filter-name>MessFilter</filter-name>
  <filter-class>eu.myoggradio.ontop.MessFilter</filter-class>
+ <init-param>
+ <param-name>fileprefix</param-name>
+ <param-value>/home/christian/git/OnTop</param-value>
+ </init-param>
 </filter>
 <filter-mapping>
  <filter-name>MessFilter</filter-name>
