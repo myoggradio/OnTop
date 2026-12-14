@@ -6,6 +6,9 @@ Sie besteht aus drei Komponenten.
 (3) Einem Tomcat Filter, der Daten ueber die Dauer einzelner Tomcat Anwendungen sammelt.
 
 Hinweise zur Installation
+(0) Allgemeines
+Die Anwendung ist zwingend nach /home/christian/git/OnTop zu clonen.
+Sollte in einen anderen Ordner gecloned werden, so sind viele Anpassungen vorzunehmen, die hier nicht beschrieben sind.
 (A) Voraussetzungen
 Es wird Folgendes benötigt:
 Java in der Version 25 oder hoeher
@@ -32,6 +35,10 @@ In ontopweb/WEB-INF/web.xml sind die Context Parameter anzupassen.
 Und zwar ppasswort und purl.
 Der Order ontopweb ist in das webapps Verzeichnis des TOMCAT Servers zu kopieren.
 TOMCAT ist neu zu starten.
+(E) Tomcat Filter
+messfilter.jar ist nach /var/lib/tomcat10/lib/ zu kopieren
+messfilter.xml ist in /var/lib/tomcat10/conf/web.xml einzubauen
+Tomcat ist neu zu starten
 
 In der Webanwendungen ist auf der Startseite eine Hilfe verfuegbar.
 
