@@ -16,7 +16,7 @@ public class MessFilter implements Filter
 			chain.doFilter(request, response);  
 			long ende = System.currentTimeMillis();
 			long dauer = ende - anfang;
-			if (dauer > 5) protokol.write("MessFilter:" + dauer + ":" + pfad,fileprefix);
+			if (dauer > 15) protokol.write("MessFilter:" + dauer + ":" + pfad,fileprefix);
 		}
 		catch (Exception e)
 		{

@@ -63,7 +63,15 @@ public class Tomcatauswertung extends Thread
 												String dauer = worte[2];
 												int idauer = Integer.parseInt(dauer);
 												String pfad = worte[3];
-												postgres.insertTomcatRaw(datum,idauer,pfad);
+												try
+												{
+													postgres.insertTomcatRaw(datum,idauer,pfad);
+												}
+												catch (Exception e)
+												{
+													Protokol.write("Tomcatauswertung:run:Exception:");
+													Protokol.write(e.toString());
+												}
 											}
 											satz = br.readLine();
 										}
@@ -89,6 +97,14 @@ public class Tomcatauswertung extends Thread
 			{
 				Protokol.write("Tagesauswertung:run:Exception:");
 				Protokol.write(e.toString());
+				try
+				{
+					Thread.sleep(1000 * 60 * 60); // Eine Stunde schlafen
+				}
+				catch (Exception ex)
+				{
+					
+				}
 			}
 		}
 	}
