@@ -39,6 +39,7 @@ public class Initialisieren
 			String parm = worte[0];
 			String wert = worte[1];
 			Protokol.write(parm + "=" + wert);
+			if (parm.equals("fileprefix")) Parameter.fileprefix = wert;
 			if (parm.equals("pbenutzer")) Parameter.pbenutzer = wert;
 			if (parm.equals("ppasswort")) Parameter.ppasswort = wert;
 			if (parm.equals("purl")) Parameter.purl = wert;

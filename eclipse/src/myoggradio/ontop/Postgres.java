@@ -62,6 +62,30 @@ public class Postgres
     		Protokol.write(e.toString());
     	}
     }
+    public void insertTomcatRaw(String datum,int dauer,String pfad)
+    {
+    	if (con == null) connect();
+    	String sql = "insert into tomcatraw (";
+    	sql += " datum";
+    	sql += ",dauer";
+    	sql += ",pfad";
+    	sql += ")";
+    	sql += " values (?,?,?)";
+        try 
+        {
+        	stmt = con.prepareStatement(sql);
+            stmt.setString(1,datum);
+            stmt.setInt(2,dauer);
+            stmt.setString(3,pfad);
+            stmt.executeUpdate();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            Protokol.write("Postgres:insertTomcatRaw:Exception:");
+            Protokol.write(e.toString());
+        }
+    }
     public void insert(Timestamp zeit,double cpu,double mem,String benutzer,String befehl)
     {
     	if (con == null) connect();

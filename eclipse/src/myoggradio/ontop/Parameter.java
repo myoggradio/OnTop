@@ -9,4 +9,5 @@ public class Parameter
 	public static String ppasswort = "wirmonitoren";
 	public static String purl = "jdbc:postgresql://85.215.40.239:5432/ontop";
 	public static String pdriver = "org.postgresql.Driver";
+	public static String fileprefix = "/home/christian/git/OnTop";
 }

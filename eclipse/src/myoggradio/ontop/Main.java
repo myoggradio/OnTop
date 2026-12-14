@@ -4,7 +4,7 @@ public class Main {
 
 	public static void main(String[] args) 
 	{
-		Protokol.write("Version 0.08 - 08.12.2026");
+		Protokol.write("Version 0.09 - 14.12.2026");
 		if (args.length == 1)
 		{
 			Initialisieren i = new Initialisieren(args[0]);
@@ -13,6 +13,8 @@ public class Main {
 			v.start();
 			Tagesauswertung t = new Tagesauswertung();
 			t.start();
+			Tomcatauswertung tomcat = new Tomcatauswertung();
+			tomcat.start();
 		}
 		else
 		{
