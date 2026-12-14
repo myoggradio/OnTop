@@ -7,14 +7,21 @@ public class MessFilter implements Filter
 	private String fileprefix = null;
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException 
 	{
-		Protokol protokol = new Protokol();
-		HttpServletRequest hrequest = (HttpServletRequest) request;
-		String pfad = hrequest.getContextPath() + hrequest.getServletPath();
-		long anfang = System.currentTimeMillis();
-		chain.doFilter(request, response);  
-		long ende = System.currentTimeMillis();
-		long dauer = ende - anfang;
-		if (dauer > 50) protokol.write("MessFilter:" + dauer + ":" + pfad,fileprefix);
+		try
+		{
+			Protokol protokol = new Protokol();
+			HttpServletRequest hrequest = (HttpServletRequest) request;
+			String pfad = hrequest.getContextPath() + hrequest.getServletPath();
+			long anfang = System.currentTimeMillis();
+			chain.doFilter(request, response);  
+			long ende = System.currentTimeMillis();
+			long dauer = ende - anfang;
+			if (dauer > 5) protokol.write("MessFilter:" + dauer + ":" + pfad,fileprefix);
+		}
+		catch (Exception e)
+		{
+			
+		}
 	}
 	public void init(FilterConfig config)
 	{
