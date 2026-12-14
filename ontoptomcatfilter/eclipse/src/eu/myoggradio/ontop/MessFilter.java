@@ -8,11 +8,11 @@ public class MessFilter implements Filter
 	{
 		Protokol protokol = new Protokol();
 		HttpServletRequest hrequest = (HttpServletRequest) request;
-		String pfad = hrequest.getServletPath();
+		String pfad = hrequest.getContextPath() + hrequest.getServletPath();
 		long anfang = System.currentTimeMillis();
 		chain.doFilter(request, response);  
 		long ende = System.currentTimeMillis();
 		long dauer = ende - anfang;
-		if (dauer > 10) protokol.write("MessFilter:" + dauer + ":" + pfad);
+		if (dauer > 50) protokol.write("MessFilter:" + dauer + ":" + pfad);
 	}
 }
