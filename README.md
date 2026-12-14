@@ -21,6 +21,7 @@ ppasswort ist das Passwort des Postgresql User.
 purl muss auf die Postgresql Datenbank zeigen.
 Das bedeutet myoggradio.eu ist durch z.B.: localhost zu ersetzen, wenn Tomcat und Postgresql auf demselben Server laufen.
 Alle anderen Parameter brauchen nicht agepasst zu werden.
+In top.service und start.sh sind die Pfade zur Software anzupassen.
 top.service ist nach /etc/systemd/system/ontop.service zu kopieren.
 Mit "systemctl start ontop" ist der Service nach jedem BOOT Vorgang neu zu starten.
 Mit "journalctl -u ontop -r" koennen Meldung des Service angezeigt werden.
