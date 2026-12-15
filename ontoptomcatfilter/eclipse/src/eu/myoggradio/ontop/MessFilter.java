@@ -26,7 +26,7 @@ public class MessFilter implements Filter
 			chain.doFilter(request, response);  
 			long ende = System.currentTimeMillis();
 			long dauer = ende - anfang;
-			if (dauer > minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer, pfad);;
+			if (dauer >= minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer, pfad);;
 		}
 		catch (Exception e)
 		{

@@ -19,7 +19,7 @@
  </init-param>
  <init-param>
   <param-name>minmillis</param-name>
-  <param-value>5</param-value>
+  <param-value>0</param-value>
  </init-param>
 </filter>
 <filter-mapping>
