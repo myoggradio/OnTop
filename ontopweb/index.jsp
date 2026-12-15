@@ -21,6 +21,8 @@
 <a href="cputop10.do">CPU Top 10 (Heute)</a><br/>
 <hr/>
 <a href="verwaltung.jsp">Verwaltung</a><br/>
+<hr/>
+<a href="tomcat.do">Tomcat Monitoring</a><br/>
 </div>
 <div id="meldung">
  <a href="impressum.jsp">Impressum</a> <a href="hilfe.jsp">Hilfe</a>

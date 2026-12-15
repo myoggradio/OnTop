@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <web-app>
  <servlet>
+  <servlet-name>TomcatServlet</servlet-name>
+  <servlet-class>common.TomcatServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatServlet</servlet-name>
+   <url-pattern>/tomcat.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TageswerteAktualisierenServlet</servlet-name>
   <servlet-class>common.TageswerteAktualisierenServlet</servlet-class>
  </servlet>
