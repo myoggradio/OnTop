@@ -26,7 +26,7 @@
 </form>
 <table>
 <%
- out.println("<tr><th>Datum</th><th>SUM(Dauer)</th><th></th></tr>");
+ out.println("<tr><th>Datum</th><th>Dauer</th><th></th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
