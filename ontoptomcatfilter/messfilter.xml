@@ -17,6 +17,10 @@
   <param-name>pdriver</param-name>
   <param-value>org.postgresql.Driver</param-value>
  </init-param>
+ <init-param>
+  <param-name>minmillis</param-name>
+  <param-value>5</param-value>
+ </init-param>
 </filter>
 <filter-mapping>
  <filter-name>MessFilter</filter-name>

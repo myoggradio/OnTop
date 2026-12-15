@@ -13,6 +13,7 @@ public class MessFilter implements Filter
 	private String ppasswort = null;
 	private String purl = null;
 	private String pdriver = null;
+	private int minmillis = 0;
 	private Postgres postgres = null;
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException 
@@ -25,7 +26,7 @@ public class MessFilter implements Filter
 			chain.doFilter(request, response);  
 			long ende = System.currentTimeMillis();
 			long dauer = ende - anfang;
-			if (dauer > 9) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer, pfad);;
+			if (dauer > minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer, pfad);;
 		}
 		catch (Exception e)
 		{
@@ -41,6 +42,8 @@ public class MessFilter implements Filter
 		ppasswort = config.getInitParameter("ppasswort");
 		purl = config.getInitParameter("purl");
 		pdriver = config.getInitParameter("pdriver");
+		String x = config.getInitParameter("minmillis");
+		if (x != null) minmillis = Integer.parseInt(x);
 		postgres = new Postgres(context,pbenutzer,ppasswort,purl,pdriver);
 	}
 	@Override
