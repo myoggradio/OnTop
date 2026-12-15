@@ -9,7 +9,6 @@
 <%
  ArrayList<SatzTomcatraw> saetze = (ArrayList<SatzTomcatraw>) session.getAttribute("tomcatdetail");
  String datum = (String) session.getAttribute("tomcatdatum");
- String pfad = (String) session.getAttribute("tomcatpfad");
 %>
 <body>
 <div id="kopf" class="center">
