@@ -520,7 +520,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select count(*),sum(dauer),pfad";
         sql += " from tomcatraw";
-        sql += " where substring(datum,10) = ?";
+        sql += " where substring(datum,0,11) = ?";
         sql += " group by pfad";
         sql += " order by sum(dauer) desc";
         try 
