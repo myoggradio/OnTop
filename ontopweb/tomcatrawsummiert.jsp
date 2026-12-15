@@ -38,7 +38,7 @@
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   out.println("<td></td></tr><tr>");
-  String befehl = satz.getPfad();
+  String pfad = satz.getPfad();
   out.println("<td colspan=4>" + pfad + "</td>");
   out.println("</tr>");
  }
