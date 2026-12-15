@@ -36,9 +36,9 @@
   int dauer = satz.getDauer();
   out.println("<td>" + dauer + "</td>");
   int anzahl = satz.getAnzahl();
-  out.println("<td>" + anzahl + "</td>");
-  out.println("<td></td></tr><tr>");
   String pfad = satz.getPfad();
+  out.println("<td><a href=\"tomcatdetail.do?datum=" + datu + "&pfad=" + pfad + "\">" + anzahl + "</a></td>");
+  out.println("<td></td></tr><tr>");
   out.println("<td colspan=4>" + pfad + "</td>");
   out.println("</tr>");
  }
