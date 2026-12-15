@@ -2,8 +2,20 @@
  <filter-name>MessFilter</filter-name>
  <filter-class>eu.myoggradio.ontop.MessFilter</filter-class>
  <init-param>
- <param-name>fileprefix</param-name>
- <param-value>/home/christian/git/OnTop</param-value>
+  <param-name>pbenutzer</param-name>
+  <param-value>ontop</param-value>
+ </init-param>
+ <init-param>
+  <param-name>ppasswort</param-name>
+  <param-value>wirmonitoren</param-value>
+ </init-param>
+ <init-param>
+  <param-name>purl</param-name>
+  <param-value>jdbc:postgresql://localhost:5432/ontop</param-value>
+ </init-param>
+ <init-param>
+  <param-name>pdriver</param-name>
+  <param-value>org.postgresql.Driver</param-value>
  </init-param>
 </filter>
 <filter-mapping>
