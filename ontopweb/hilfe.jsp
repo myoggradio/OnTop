@@ -16,27 +16,38 @@
 </div>
 <div id="mitte">
 <p>
-OnTop besteht aus zwei Komponenten.
+OnTop besteht aus drei Komponenten.
 </p>
 <p>
 (1) Einem Java Batch, der als Linux Service permanent l&auml;uft und Daten sammelt. Diese werden in eine Postgresql Datenbank geschrieben.
 </p>
 <p>
-(2) Dieser Webanwendung, die Daten anzeigt. Es gibt hier f&uumlnf Einstiegspunkte.<br/>
+(2) Ein Tomcat Filter, im Tomcat Daten sammelt und direkt in die Datenbank schreibt.
+</p>
+<p>
+(3) Dieser Webanwendung, die Daten anzeigt. Es gibt hier f&uumlnf Einstiegspunkte sowie Verwaltung und Tomcat Monitoring<br/>
 (a) Sammeln summiert (Heute)<br/>
  Durch klicken auf diesen Link sieht man die Werte vom heutigen Tag. Man kann eine Anzahl von Tagen angeben, die man zur&uuml;ck gehen will. Angezeigt werden folgende Werte (in dieser Reihenfolge): 
- durchschnittliche cpu Nutzung pro gesammeltem Interval, durchschnittliche Memory Nutzung pro gesammeltem Intervall, Anzahl gesammelter Intervalle, ausf&uuml;hrendert Benutzer und in der folge Zeile ausgef&uuml;hrter Befehl.
+ durchschnittliche cpu Nutzung in Prozent einer CPU pro gesammeltem Interval, durchschnittliche Memory Nutzung pro gesammeltem Intervall, Anzahl gesammelter Intervalle, ausf&uuml;hrendert Benutzer und in der folge Zeile ausgef&uuml;hrter Befehl.
  Der Befehl kann &uuml;ber 200 Zeichen haben. Das Feld Benutzer ist anklickbar. Es wird eine stundenweise Zusammenfassung angezeigt, in der erneut auf Benutzer geklickt werden kann. 
  Dann werden f&uuml;r den Benutzer alle Intervalle in dieser Stunde angezeigt, in denen er den minimalen CPU Verbrauch &uuml;berschritten hat.
  Angezeigt werden die Felder: Uhrzeit, CPU, Memory, Anzahl (immer 1), Benutzer und in der Folgezeile der Befehl.<br/>
 (b) Tageswerte summiert<br/>
- Zeigt &uuml;ber alle Tage aufsummiert, den Verbrauch an. Die Felder durchschnittliche CPU, Anzahl Intervalle und Benutzer werden angezeigt. Das Feld Benutzer ist anklickbar. Es wird dann nach Befehl aufgeschl&uuml;sselt.<br/>
- (c) Sammeln stundenweise (Heute)<br/>
- Hier wird die CPU Last nach Zeit aufgeschl&uuml;sselt. Es werden nur Intervlle angezeigt, in denen von mindestens einer Task die minimalen CPU Wert &uuml;berschritten wurden.<br/>
- (d) Memory Top 10 (Heute)<br/>
- Da gibt es nicht viel zu sagen. Es werden die zehn gr&ouml;&szlig;ten Memory Verbraucher am Tag angezeigt.<br/>
- (e) CPU Top 10 (Heute)<br/>
+Zeigt &uuml;ber alle Tage aufsummiert, den Verbrauch an. Die Felder durchschnittliche CPU, Anzahl und Benutzer werden angezeigt. Das Feld Benutzer ist anklickbar. Es wird dann nach Befehl aufgeschl&uuml;sselt.<br/>
+Auch Anzahl ist anklickbar.<br/>
+(c) Sammeln stundenweise (Heute)<br/>
+Hier wird die CPU Last nach Zeit aufgeschl&uuml;sselt. Es werden nur Intervlle angezeigt, in denen von mindestens einer Task die minimalen CPU Wert &uuml;berschritten wurden.<br/>
+(d) Memory Top 10 (Heute)<br/>
+Da gibt es nicht viel zu sagen. Es werden die zehn gr&ouml;&szlig;ten Memory Verbraucher am Tag angezeigt.<br/>
+(e) CPU Top 10 (Heute)<br/>
  Auch hier: Es werden die zehn gr&ouml;&szlig;ten CPU Verbraucher am Tag angezeigt.<br/>
+</p>
+<p>
+In der Verwaltung k&ouml;nnen alte S&auml;tze gel&ouml;scht werden oder Tageswerte aktualisiert werden. Letzteres geschieht einmal am Tag durch die Sammel Task.
+</p>
+<p>
+Tomcat Monitoring zeigt das Datum, sowie die Summe der Dauer in Millisekunden an und die Anzahl der Aufruf f&uuml;r einen Context Pfad an. Bitte beachte, das nur Aufruf angezeigt werden, die eine einstellbare Mindestdauer &uuml;berschreiten.
+Desweiteren werden keine CPU oder Memory Resourcen zugeordnet.
 </p>
 </div>
 <div id="meldung">
