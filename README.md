@@ -3,7 +3,7 @@ Monitoring Sofware in Java die TOP als Datenquelle nutzt.
 Sie besteht aus drei Komponenten.
 (1) Ein Java Batch, der als Linux Service läuft, die Daten sammelt und in eine Postgresql Datenbank schreibt.
 (2) Java Webanwendung, die die gesammelten Daten visualisiert.
-(3) Einem Tomcat Filter, der Daten ueber die Dauer einzelner Tomcat Anwendungen sammelt.
+(3) Einem Tomcat Filter, der Daten ueber die Dauer einzelner Tomcat Anwendungen sammelt. Und in die Datenbank schreibt.
 
 Hinweise zur Installation
 (0) Allgemeines
@@ -36,6 +36,7 @@ Und zwar ppasswort und purl.
 Der Order ontopweb ist in das webapps Verzeichnis des TOMCAT Servers zu kopieren.
 TOMCAT ist neu zu starten.
 (E) Tomcat Filter
+Der Postgres JDBC Treiber ist nach /var/lib/tomcat10/lib/ zu kopieren
 messfilter.jar ist nach /var/lib/tomcat10/lib/ zu kopieren
 messfilter.xml ist in /var/lib/tomcat10/conf/web.xml einzubauen
 Tomcat ist neu zu starten
