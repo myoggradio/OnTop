@@ -38,7 +38,8 @@ TOMCAT ist neu zu starten.
 (E) Tomcat Filter
 Der Postgres JDBC Treiber ist nach /var/lib/tomcat10/lib/ zu kopieren
 messfilter.jar ist nach /var/lib/tomcat10/lib/ zu kopieren
-messfilter.xml ist in /var/lib/tomcat10/conf/web.xml einzubauen
+web.xml ist in /var/lib/tomcat10/conf/web.xml einzubauen
+context.xml ist in /var/lib/tomcat10/conf/context.xml einzubauen
 Tomcat ist neu zu starten
 
 In der Webanwendungen ist auf der Startseite eine Hilfe verfuegbar.
