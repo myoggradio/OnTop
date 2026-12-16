@@ -8,7 +8,7 @@ import jakarta.servlet.ServletContext;
 public class Postgres
 {
 	private ServletContext context = null;
-    private DataSource ds = null;
+    private static DataSource ds = null;
     public Postgres(ServletContext context,String pbenutzer,String ppasswort,String purl,String pdriver)
     {
     	this.context = context;
@@ -18,9 +18,13 @@ public class Postgres
     	context.log("Postgres:init:gestarted");
     	try
     	{
-    		Context initContext = new InitialContext();
-    		Context envContext = (Context) initContext.lookup("java:comp/env");
-    		ds = (DataSource) envContext.lookup("jdbc/ontop");
+    		if (ds == null)
+    		{
+    			Context initContext = new InitialContext();
+    			Context envContext = (Context) initContext.lookup("java:comp/env");
+    			ds = (DataSource) envContext.lookup("jdbc/ontop");
+    	    	context.log("Postgres:init:DataSource erzeugt");
+    		}
     	}
     	catch (Exception e)
     	{
