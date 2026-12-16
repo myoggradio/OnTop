@@ -1,90 +1,44 @@
 package eu.myoggradio.ontop;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.SQLException;
-
-import javax.sql.PooledConnection;
-
-import org.postgresql.ds.PGConnectionPoolDataSource;
-
+import javax.naming.Context;
+import javax.naming.InitialContext;
+import javax.sql.DataSource;
 import jakarta.servlet.ServletContext;
 public class Postgres
 {
 	private ServletContext context = null;
-	private String benutzer = null;
-	private String passwort = null;;
-    private Connection con = null;
-    private PreparedStatement stmt = null;
-    private PooledConnection pcon = null;
-    private PGConnectionPoolDataSource cpds = null;
+    private DataSource ds = null;
     public Postgres(ServletContext context,String pbenutzer,String ppasswort,String purl,String pdriver)
     {
     	this.context = context;
-   		benutzer = pbenutzer;
-		passwort = ppasswort;
     }
     public void init()
     {
     	context.log("Postgres:init:gestarted");
-		cpds = new PGConnectionPoolDataSource();
-		cpds.setServerNames(new String[] {"localhost"});
-		cpds.setPortNumbers(new int[] {5432});
-		cpds.setDatabaseName("ontop");
-		cpds.setUser(benutzer);
-		cpds.setPassword(passwort);
-		if (pcon == null)
-		{
-			try 
-			{
-				pcon = cpds.getPooledConnection();
-			} 
-			catch (SQLException e) 
-			{
-				pcon = null;
-				context.log("Postgres::Exception:");
-				context.log(e.toString());
-			}
-		}
-    }
-    public void connect() 
-    {
-    	
-        try
-        {
-        	pcon = cpds.getPooledConnection();
-        	con = pcon.getConnection();
-        }
-        catch (Exception e)
-        {
-            con = null;
-            context.log("Postgres:connect:Exception:");
-            context.log(e.toString());
-        }
-        return;
-    }
-    public void commit()
-    {
     	try
     	{
-    		con.commit();
+    		Context initContext = new InitialContext();
+    		Context envContext = (Context) initContext.lookup("java:comp/env");
+    		ds = (DataSource) envContext.lookup("jdbc/ontop");
     	}
     	catch (Exception e)
     	{
-    		context.log("Postgres:commit:Exception:");
+    		context.log("Postgres:init:Exception:");
     		context.log(e.toString());
     	}
     }
     public void insertTomcatRaw(String datum,int dauer,String pfad)
     {
-    	connect();
     	String sql = "insert into tomcatraw (";
     	sql += " datum";
     	sql += ",dauer";
     	sql += ",pfad";
     	sql += ")";
     	sql += " values (?,?,?)";
-        try 
+        try (Connection con = ds.getConnection()) 
         {
+            PreparedStatement stmt = null;
         	stmt = con.prepareStatement(sql);
             stmt.setString(1,datum);
             stmt.setInt(2,dauer);
@@ -97,17 +51,5 @@ public class Postgres
             context.log("Postgres:insertTomcatRaw:Exception:");
             context.log(e.toString());
         }
-        finally
-        {
-        	try 
-        	{
-				pcon.close();
-			} 
-        	catch (SQLException e) 
-        	{
-                context.log("Postgres:insertTomcatRaw:close:Exception:");
-                context.log(e.toString());
-			}
-        }
-    }
+     }
 }
