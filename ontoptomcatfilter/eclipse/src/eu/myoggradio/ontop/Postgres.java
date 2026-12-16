@@ -15,7 +15,8 @@ public class Postgres
 	private String passwort = null;;
     private Connection con = null;
     private PreparedStatement stmt = null;
-    private static PooledConnection pcon = null;
+    private PooledConnection pcon = null;
+    private PGConnectionPoolDataSource cpds = null;
     public Postgres(ServletContext context,String pbenutzer,String ppasswort,String purl,String pdriver)
     {
     	this.context = context;
@@ -25,7 +26,7 @@ public class Postgres
     public void init()
     {
     	context.log("Postgres:init:gestarted");
-		PGConnectionPoolDataSource cpds = new PGConnectionPoolDataSource();
+		cpds = new PGConnectionPoolDataSource();
 		cpds.setServerNames(new String[] {"localhost"});
 		cpds.setPortNumbers(new int[] {5432});
 		cpds.setDatabaseName("ontop");
@@ -47,8 +48,10 @@ public class Postgres
     }
     public void connect() 
     {
+    	
         try
         {
+        	pcon = cpds.getPooledConnection();
         	con = pcon.getConnection();
         }
         catch (Exception e)
@@ -73,7 +76,7 @@ public class Postgres
     }
     public void insertTomcatRaw(String datum,int dauer,String pfad)
     {
-    	if (con == null) connect();
+    	connect();
     	String sql = "insert into tomcatraw (";
     	sql += " datum";
     	sql += ",dauer";
@@ -94,7 +97,6 @@ public class Postgres
             context.log("Postgres:insertTomcatRaw:Exception:");
             context.log(e.toString());
         }
-        /*
         finally
         {
         	try 
@@ -107,6 +109,5 @@ public class Postgres
                 context.log(e.toString());
 			}
         }
-        */
     }
 }

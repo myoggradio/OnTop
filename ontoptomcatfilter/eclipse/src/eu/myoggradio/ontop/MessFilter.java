@@ -48,7 +48,7 @@ public class MessFilter implements Filter
 		anzahlstarts++;
 		context.log("MessFilter:init:Anzahl Starts:" + anzahlstarts);
 		postgres = new Postgres(context,pbenutzer,ppasswort,purl,pdriver);
-		if (anzahlstarts == 1) postgres.init();
+		postgres.init();
 	}
 	@Override
 	public void destroy()
