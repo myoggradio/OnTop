@@ -15,45 +15,38 @@ public class Postgres
 	private String passwort = null;;
     private Connection con = null;
     private PreparedStatement stmt = null;
-    private PGConnectionPoolDataSource cpds = null;
-    private PooledConnection pcon = null;
+    private static PooledConnection pcon = null;
     public Postgres(ServletContext context,String pbenutzer,String ppasswort,String purl,String pdriver)
     {
     	this.context = context;
    		benutzer = pbenutzer;
 		passwort = ppasswort;
-		cpds = new PGConnectionPoolDataSource();
+    }
+    public void init()
+    {
+    	context.log("Postgres:init:gestarted");
+		PGConnectionPoolDataSource cpds = new PGConnectionPoolDataSource();
 		cpds.setServerNames(new String[] {"localhost"});
 		cpds.setPortNumbers(new int[] {5432});
 		cpds.setDatabaseName("ontop");
 		cpds.setUser(benutzer);
 		cpds.setPassword(passwort);
-		try 
+		if (pcon == null)
 		{
-			pcon = cpds.getPooledConnection();
-		} 
-		catch (SQLException e) 
-		{
-			pcon = null;
-			context.log("Postgres::Exception:");
-			context.log(e.toString());
+			try 
+			{
+				pcon = cpds.getPooledConnection();
+			} 
+			catch (SQLException e) 
+			{
+				pcon = null;
+				context.log("Postgres::Exception:");
+				context.log(e.toString());
+			}
 		}
-     }
+    }
     public void connect() 
     {
-        if (pcon == null)
-        {
-            try
-            {
-            	pcon = cpds.getPooledConnection();
-            } 
-            catch (Exception e) 
-            {
-                pcon = null;
-                context.log("Postgres:connect:Exception:");
-                context.log(e.toString());
-            }
-        }
         try
         {
         	con = pcon.getConnection();
@@ -65,19 +58,6 @@ public class Postgres
             context.log(e.toString());
         }
         return;
-    }
-    public void close()
-    {
-    	try
-    	{
-    		con.close();
-    		con = null;
-    	}
-    	catch (Exception e)
-    	{
-    		context.log("Postgres:close:Exception:");
-    		context.log(e.toString());
-    	}
     }
     public void commit()
     {
@@ -111,10 +91,10 @@ public class Postgres
         } 
         catch (Exception e) 
         {
-        	con = null;
             context.log("Postgres:insertTomcatRaw:Exception:");
             context.log(e.toString());
         }
+        /*
         finally
         {
         	try 
@@ -127,5 +107,6 @@ public class Postgres
                 context.log(e.toString());
 			}
         }
+        */
     }
 }

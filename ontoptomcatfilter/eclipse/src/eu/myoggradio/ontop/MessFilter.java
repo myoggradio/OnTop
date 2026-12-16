@@ -14,7 +14,7 @@ public class MessFilter implements Filter
 	private String purl = null;
 	private String pdriver = null;
 	private int minmillis = 0;
-	private static Postgres postgres = null;
+	private Postgres postgres = null;
 	private static int anzahlstarts = 0;
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException 
@@ -47,10 +47,8 @@ public class MessFilter implements Filter
 		if (x != null) minmillis = Integer.parseInt(x);
 		anzahlstarts++;
 		context.log("MessFilter:init:Anzahl Starts:" + anzahlstarts);
-		if (anzahlstarts == 1)
-		{
-			postgres = new Postgres(context,pbenutzer,ppasswort,purl,pdriver);
-		}
+		postgres = new Postgres(context,pbenutzer,ppasswort,purl,pdriver);
+		if (anzahlstarts == 1) postgres.init();
 	}
 	@Override
 	public void destroy()
