@@ -19,6 +19,7 @@ public class Postgres
     private PooledConnection pcon = null;
     public Postgres(ServletContext context,String pbenutzer,String ppasswort,String purl,String pdriver)
     {
+    	this.context = context;
    		benutzer = pbenutzer;
 		passwort = ppasswort;
 		cpds = new PGConnectionPoolDataSource();

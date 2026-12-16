@@ -38,6 +38,7 @@ public class MessFilter implements Filter
 	public void init(FilterConfig config)
 	{
 		context = config.getServletContext();
+		context.log("MessFilter Version 16.12.2026:init:gestarted");
 		pbenutzer = config.getInitParameter("pbenutzer");
 		ppasswort = config.getInitParameter("ppasswort");
 		purl = config.getInitParameter("purl");
