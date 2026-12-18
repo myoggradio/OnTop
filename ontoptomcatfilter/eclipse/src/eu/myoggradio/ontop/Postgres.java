@@ -9,7 +9,7 @@ public class Postgres
 {
 	private ServletContext context = null;
     private static DataSource ds = null;
-    public Postgres(ServletContext context,String pbenutzer,String ppasswort,String purl,String pdriver)
+    public Postgres(ServletContext context)
     {
     	this.context = context;
     }
