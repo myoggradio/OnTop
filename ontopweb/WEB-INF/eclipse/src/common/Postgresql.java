@@ -587,11 +587,11 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select count(*),substring(datum,13,15),sum(dauer)";
+        String sql = "Select count(*),substring(datum,13,2),sum(dauer)";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
-        sql += " group by substring(datum,13,15)";
-        sql += " order by datum desc";
+        sql += " group by substring(datum,13,2)";
+        sql += " order by substring(datum,13,2)";
         try 
         {
             stmt = con.prepareStatement(sql);
