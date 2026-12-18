@@ -600,7 +600,7 @@ public class Postgresql
             while (rs.next())
             {
             	SatzTomcatraw satz = new SatzTomcatraw();
-            	satz.setAnzahl(1);
+            	satz.setAnzahl(rs.getInt(1));
             	satz.setDauer(rs.getInt(3));
             	satz.setDatum(rs.getString(2));
             	erg.add(satz);
