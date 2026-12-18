@@ -582,4 +582,37 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzTomcatraw> selectTomcatStundenweise(String datum) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
+        ResultSet rs = null;
+        String sql = "Select count(*),substring(datum,13,15),sum(dauer)";
+        sql += " from tomcatraw";
+        sql += " where substring(datum,0,11) = ?";
+        sql += " group by substring(datum,13,15)";
+        sql += " order by datum desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setString(1,datum);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTomcatraw satz = new SatzTomcatraw();
+            	satz.setAnzahl(1);
+            	satz.setDauer(rs.getInt(3));
+            	satz.setDatum(rs.getString(2));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTomcatStundenweise:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
 }
