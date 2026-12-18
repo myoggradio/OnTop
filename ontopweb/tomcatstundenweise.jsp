@@ -32,7 +32,7 @@
   out.println("<tr>");
   SatzTomcatraw satz = saetze.get(i);
   String datu = satz.getDatum();
-  out.println("<td><a href=\"tomcatminutenweise.do&stunde=" + datu + "&datum=" + datum + "\">" + datu + "</a></td>");
+  out.println("<td><a href=\"tomcatminutenweise.do?stunde=" + datu + "&datum=" + datum + "\">" + datu + "</a></td>");
   int dauer = satz.getDauer();
   out.println("<td>" + dauer + "</td>");
   int anzahl = satz.getAnzahl();
