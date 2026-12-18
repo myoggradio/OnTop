@@ -13,7 +13,7 @@
 <body>
 <div id="kopf" class="center">
 <h1>OnTopWeb # <% out.println(Version.getVersion()); %></h1>
-<h3>Tomcat</h3>
+<h3>Tomcat Stundenweise</h3>
 </div>
 <div id="logo">
  <img src="MyOggRadio.png" width="184" height="86"/>
