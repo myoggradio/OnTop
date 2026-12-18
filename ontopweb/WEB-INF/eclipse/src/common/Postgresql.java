@@ -615,4 +615,39 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzTomcatraw> selectTomcatMinutenweise(String datum,String stunde) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
+        ResultSet rs = null;
+        String sql = "Select count(*),substring(datum,16,2),sum(dauer)";
+        sql += " from tomcatraw";
+        sql += " where substring(datum,0,11) = ?";
+        sql += " and substring(datum,13,2) = ?";
+        sql += " group by substring(datum,16,2)";
+        sql += " order by substring(datum,16,2)";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setString(1,datum);
+            stmt.setString(2, stunde);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTomcatraw satz = new SatzTomcatraw();
+            	satz.setAnzahl(rs.getInt(1));
+            	satz.setDauer(rs.getInt(3));
+            	satz.setDatum(stunde + ":" + rs.getString(2));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTomcatMinutenweise:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
 }

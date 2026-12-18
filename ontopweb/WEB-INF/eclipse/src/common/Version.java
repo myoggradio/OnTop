@@ -4,6 +4,6 @@ public class Version
 {
 	public static String getVersion()
 	{
-		return "Version 0.25 18.12.2026";
+		return "Version 0.26 18.12.2026";
 	}
 }
