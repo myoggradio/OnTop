@@ -567,7 +567,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,pfad";
+        String sql = "Select datum,dauer,pfad,ip";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and pfad = ?";
@@ -585,6 +585,7 @@ public class Postgresql
             	satz.setDauer(rs.getInt(2));
             	satz.setPfad(rs.getString(3));
             	satz.setDatum(rs.getString(1));
+            	satz.setIp(rs.getString(4));
             	erg.add(satz);
             }
             rs.close();
@@ -670,7 +671,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,pfad";
+        String sql = "Select datum,dauer,pfad,ip";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,2) = ?";
@@ -687,6 +688,7 @@ public class Postgresql
             	satz.setDatum(rs.getString(1));
             	satz.setDauer(rs.getInt(2));
             	satz.setPfad(rs.getString(3));
+            	satz.setIp(rs.getString(4));
             	erg.add(satz);
             }
             rs.close();
@@ -704,7 +706,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,pfad";
+        String sql = "Select datum,dauer,pfad,ip";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,5) = ?";
@@ -721,6 +723,7 @@ public class Postgresql
             	satz.setDatum(rs.getString(1));
             	satz.setDauer(rs.getInt(2));
             	satz.setPfad(rs.getString(3));
+            	satz.setIp(rs.getString(4));
             	erg.add(satz);
             }
             rs.close();

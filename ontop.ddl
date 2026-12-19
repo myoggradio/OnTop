@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict PGKzv6p8ox8ZPflOkCOXojfwgwcCMTTcMNmPP5eoIwbykajWBjh4RxaWd2dNzmp
+\restrict 4DdHWKpD3aQEHp5ACkxqEBr5hCUiNYm8R1Wghus18WAtASP7hd358588Vze1ZLV
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -60,7 +60,8 @@ ALTER TABLE public.tageswerte OWNER TO postgres;
 CREATE TABLE public.tomcatraw (
     datum character(20) NOT NULL,
     dauer integer NOT NULL,
-    pfad character varying(255) NOT NULL
+    pfad character varying(255) NOT NULL,
+    ip character varying(255)
 );
 
 
@@ -105,5 +106,5 @@ GRANT ALL ON TABLE public.tomcatraw TO ontop;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict PGKzv6p8ox8ZPflOkCOXojfwgwcCMTTcMNmPP5eoIwbykajWBjh4RxaWd2dNzmp
+\unrestrict 4DdHWKpD3aQEHp5ACkxqEBr5hCUiNYm8R1Wghus18WAtASP7hd358588Vze1ZLV
 

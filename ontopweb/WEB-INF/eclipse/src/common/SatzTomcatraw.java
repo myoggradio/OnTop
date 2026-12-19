@@ -6,6 +6,11 @@ public class SatzTomcatraw
 	private int dauer = 0;
 	private String pfad = "";
 	private int anzahl = 0;
+	private String ip = "";
+	public void setIp(String s)
+	{
+		ip = s;
+	}
 	public void setAnzahl(int i)
 	{
 		anzahl = i;
@@ -37,6 +42,10 @@ public class SatzTomcatraw
 	public int getAnzahl()
 	{
 		return anzahl;
+	}
+	public String getIp()
+	{
+		return ip;
 	}
 
 }

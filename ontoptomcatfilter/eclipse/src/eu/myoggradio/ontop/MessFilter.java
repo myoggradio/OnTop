@@ -19,11 +19,12 @@ public class MessFilter implements Filter
 		{
 			HttpServletRequest hrequest = (HttpServletRequest) request;
 			String pfad = hrequest.getContextPath() + hrequest.getServletPath();
+			String ip = hrequest.getRemoteAddr();
 			long anfang = System.currentTimeMillis();
 			chain.doFilter(request, response);  
 			long ende = System.currentTimeMillis();
 			long dauer = ende - anfang;
-			if (dauer >= minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer, pfad);;
+			if (dauer >= minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer,pfad,ip);
 		}
 		catch (Exception e)
 		{

@@ -32,14 +32,15 @@ public class Postgres
     		context.log(e.toString());
     	}
     }
-    public void insertTomcatRaw(String datum,int dauer,String pfad)
+    public void insertTomcatRaw(String datum,int dauer,String pfad,String ip)
     {
     	String sql = "insert into tomcatraw (";
     	sql += " datum";
     	sql += ",dauer";
     	sql += ",pfad";
+    	sql += ",ip";
     	sql += ")";
-    	sql += " values (?,?,?)";
+    	sql += " values (?,?,?,?)";
         try (Connection con = ds.getConnection()) 
         {
             PreparedStatement stmt = null;
@@ -47,6 +48,7 @@ public class Postgres
             stmt.setString(1,datum);
             stmt.setInt(2,dauer);
             stmt.setString(3,pfad);
+            stmt.setString(4,ip);
             stmt.executeUpdate();
             stmt.close();
         } 
