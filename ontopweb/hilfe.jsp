@@ -47,7 +47,9 @@ In der Verwaltung k&ouml;nnen alte S&auml;tze gel&ouml;scht werden oder Tageswer
 </p>
 <p>
 Tomcat Monitoring zeigt das Datum, sowie die Summe der Dauer in Millisekunden an und die Anzahl der Aufruf f&uuml;r einen Context Pfad an. Bitte beachte, das nur Aufruf angezeigt werden, die eine einstellbare Mindestdauer &uuml;berschreiten.
-Desweiteren werden keine CPU oder Memory Resourcen zugeordnet.
+Desweiteren werden keine CPU oder Memory Resourcen zugeordnet. &Uuml;ber das Datum kann man zur Stundenweisen &Uuml;bersicht kommen. Durch klicken auf Anzahl werden einem alle Eint&auml;ge f&uuml;r den Pfad am Tag angezeigt.
+In der stundenweisen &Uuml;bersicht kann man ebenfalls auf Datum und Anzahl klicken. Datum f&uuml;hrt zur Minutenweisen &Uuml;bersicht. Anzahl zeigt einem alle Eintr&auml;ge im Intervall an. In der Minutenweisen &Uuml;bersicht kann man auf Anzahl klicken.
+Erneut werden alle Eintr&auml;ge im Intervall angezeigt.
 </p>
 </div>
 <div id="meldung">
