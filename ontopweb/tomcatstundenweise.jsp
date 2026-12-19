@@ -36,7 +36,7 @@
   int dauer = satz.getDauer();
   out.println("<td>" + dauer + "</td>");
   int anzahl = satz.getAnzahl();
-  out.println("<td>" + anzahl + "</td>");
+  out.println("<td><a href=\"tomcatinterval.do?stunde=" + datu + "&datum=" + datum + "\">" + anzahl + "</a></td>");
   out.println("</tr>");
  }
 %>

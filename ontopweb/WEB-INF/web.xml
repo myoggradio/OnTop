@@ -9,6 +9,14 @@
    <url-pattern>/tomcat.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TomcatIntervalServlet</servlet-name>
+  <servlet-class>common.TomcatInteralServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatIntervalServlet</servlet-name>
+   <url-pattern>/tomcatinterval.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TomcatStundenweiseServlet</servlet-name>
   <servlet-class>common.TomcatStundenweiseServlet</servlet-class>
  </servlet>
