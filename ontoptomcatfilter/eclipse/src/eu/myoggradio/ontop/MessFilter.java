@@ -10,6 +10,7 @@ public class MessFilter implements Filter
 	private DateFormat df = new SimpleDateFormat("yyyy-MM-dd--HH-mm-ss");
 	private ServletContext context = null;
 	private int minmillis = 0;
+	private boolean sammelnip = false;
 	private Postgres postgres = null;
 	private static int anzahlstarts = 0;
 	@Override
@@ -19,7 +20,8 @@ public class MessFilter implements Filter
 		{
 			HttpServletRequest hrequest = (HttpServletRequest) request;
 			String pfad = hrequest.getContextPath() + hrequest.getServletPath();
-			String ip = hrequest.getRemoteAddr();
+			String ip = "";
+			if (sammelnip) ip = hrequest.getRemoteAddr();
 			long anfang = System.currentTimeMillis();
 			chain.doFilter(request, response);  
 			long ende = System.currentTimeMillis();
@@ -36,6 +38,12 @@ public class MessFilter implements Filter
 	public void init(FilterConfig config)
 	{
 		context = config.getServletContext();
+		String sx = config.getInitParameter("sammelnip");
+		if (sx != null)
+		{
+			sx = sx.toLowerCase();
+			if (sx.equals("ja")) sammelnip = true;
+		}
 		String x = config.getInitParameter("minmillis");
 		if (x != null) minmillis = Integer.parseInt(x);
 		anzahlstarts++;
