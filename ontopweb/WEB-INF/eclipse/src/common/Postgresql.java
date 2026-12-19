@@ -3,7 +3,11 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+
 import jakarta.servlet.ServletContext;
 public class Postgresql
 {
@@ -104,9 +108,16 @@ public class Postgresql
     public String deleteOldData() 
     {
     	if (con == null) connect();
+    	DateFormat df1 = new SimpleDateFormat("yyyy");
+       	DateFormat df2 = new SimpleDateFormat("-MM-dd--HH-mm-ss");
+    	Date jetzt = new Date();
+    	String syyyy = df1.format(jetzt);
+    	int yyyy = Integer.parseInt(syyyy)-1;
+    	String sjetzt = yyyy + df2.format(jetzt);
     	String msg = "Anzahl geloeschter Saetze: ";
         String sql1 = "delete from sammeln where date(zeit) < current_date - 366";
         String sql2 = "delete from tageswerte where zeit < current_date - 366";
+        String sql3 = "delete from tomcatraw where datum < ?";
         try 
         {
             stmt = con.prepareStatement(sql1);
@@ -115,6 +126,10 @@ public class Postgresql
             stmt = con.prepareStatement(sql2);
             int anzahl2 = stmt.executeUpdate();
             msg = msg + " + " + anzahl2;
+            stmt = con.prepareStatement(sql3);
+            stmt.setString(1,sjetzt);
+            int anzahl3 = stmt.executeUpdate();
+            msg = msg + " + " + anzahl3;
             stmt.close();
         } 
         catch (Exception e) 
