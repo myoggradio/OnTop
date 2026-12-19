@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict sXwHrf9awQHYSgDqfDraTgvYBLEe5aOzVXW2kRs6Vo42egS1LYrsxRoDOuKPrjS
+\restrict PGKzv6p8ox8ZPflOkCOXojfwgwcCMTTcMNmPP5eoIwbykajWBjh4RxaWd2dNzmp
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -74,6 +74,13 @@ CREATE INDEX i01 ON public.sammeln USING btree (date(zeit));
 
 
 --
+-- Name: i02; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX i02 ON public.tomcatraw USING btree ("substring"((datum)::text, 0, 11));
+
+
+--
 -- Name: TABLE sammeln; Type: ACL; Schema: public; Owner: postgres
 --
 
@@ -98,5 +105,5 @@ GRANT ALL ON TABLE public.tomcatraw TO ontop;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict sXwHrf9awQHYSgDqfDraTgvYBLEe5aOzVXW2kRs6Vo42egS1LYrsxRoDOuKPrjS
+\unrestrict PGKzv6p8ox8ZPflOkCOXojfwgwcCMTTcMNmPP5eoIwbykajWBjh4RxaWd2dNzmp
 
