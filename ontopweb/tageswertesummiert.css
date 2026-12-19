@@ -17,6 +17,11 @@ a
  text-decoration: none;
  color: blue;
 }
+table
+{
+ border: 1px solid #404040;
+ border-collapse: collapse;
+}
 td
 {
  font-size: 14px;
