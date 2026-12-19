@@ -10,7 +10,7 @@
  </servlet-mapping>
  <servlet>
   <servlet-name>TomcatIntervalServlet</servlet-name>
-  <servlet-class>common.TomcatInteralServlet</servlet-class>
+  <servlet-class>common.TomcatIntervalServlet</servlet-class>
  </servlet>
  <servlet-mapping>
    <servlet-name>TomcatIntervalServlet</servlet-name>
