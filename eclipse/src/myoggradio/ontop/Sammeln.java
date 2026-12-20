@@ -36,6 +36,7 @@ public class Sammeln extends Thread
 		boolean start = false;
 		boolean auswert = false;
 		int anzahl = 0;
+		double gcpu = 0.0;
 		for (int i=0;i<txt.size();i++)
 		{
 			String satz = txt.get(i);
@@ -69,6 +70,7 @@ public class Sammeln extends Thread
 						String scpu = satz.substring(50,54);
 						scpu = scpu.replaceAll(",",".");
 						double cpu = Double.parseDouble(scpu);
+						gcpu = gcpu + cpu;
 						String smem = satz.substring(56,60);
 						smem = smem.replaceAll(",",".");
 						double mem = Double.parseDouble(smem);
@@ -83,7 +85,8 @@ public class Sammeln extends Thread
 				}
 			}
 		}
-		if (anzahl_insert > 0) postgres.close();
+		postgres.insertCPU(zeit,gcpu);
+		postgres.close();
 		Protokol.write("Sammeln:topauswert:Anzahl Insert: " + anzahl_insert);
 	}
 	public ArrayList<String> topbatch()

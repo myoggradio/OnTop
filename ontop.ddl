@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict P9YxRKNzyecIjjoeiyn4uI1FYNPEqieRhRFZPJG1B87PEylb7OL56CTytA1eruE
+\restrict W4trt9d4MQk4eBhddu9WICzlSb9i0W9MoT62na2ZZKbjEDEhWklbMEmkBR61lPq
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -22,6 +22,18 @@ SET row_security = off;
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
+
+--
+-- Name: cpuraw; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.cpuraw (
+    zeit timestamp without time zone NOT NULL,
+    cpu double precision NOT NULL
+);
+
+
+ALTER TABLE public.cpuraw OWNER TO postgres;
 
 --
 -- Name: sammeln; Type: TABLE; Schema: public; Owner: postgres
@@ -107,5 +119,5 @@ GRANT ALL ON TABLE public.tomcatraw TO ontop;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict P9YxRKNzyecIjjoeiyn4uI1FYNPEqieRhRFZPJG1B87PEylb7OL56CTytA1eruE
+\unrestrict W4trt9d4MQk4eBhddu9WICzlSb9i0W9MoT62na2ZZKbjEDEhWklbMEmkBR61lPq
 

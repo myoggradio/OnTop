@@ -114,6 +114,28 @@ public class Postgres
             Protokol.write(e.toString());
         }
     }
+    public void insertCPU(Timestamp zeit,double cpu)
+    {
+    	if (con == null) connect();
+    	String sql = "insert into cpuraw (";
+    	sql += " zeit";
+    	sql += ",cpu";
+    	sql += ")";
+    	sql += " values (?,?)";
+        try 
+        {
+        	stmt = con.prepareStatement(sql);
+            stmt.setTimestamp(1,zeit);
+            stmt.setDouble(2,cpu);
+            stmt.executeUpdate();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            Protokol.write("Postgres:insertCPU:Exception:");
+            Protokol.write(e.toString());
+        }
+    }
     public void insert_select()
     {
     	if (con == null) connect();
