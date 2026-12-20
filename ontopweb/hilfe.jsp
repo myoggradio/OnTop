@@ -46,10 +46,9 @@ Da gibt es nicht viel zu sagen. Es werden die zehn gr&ouml;&szlig;ten Memory Ver
 In der Verwaltung k&ouml;nnen alte S&auml;tze gel&ouml;scht werden oder Tageswerte aktualisiert werden. Letzteres geschieht einmal am Tag durch die Sammel Task.
 </p>
 <p>
-Tomcat Monitoring zeigt das Datum, sowie die Summe der Dauer in Millisekunden an und die Anzahl der Aufruf f&uuml;r einen Context Pfad an. Bitte beachte, das nur Aufruf angezeigt werden, die eine einstellbare Mindestdauer &uuml;berschreiten.
-Desweiteren werden keine CPU oder Memory Resourcen zugeordnet. &Uuml;ber das Datum kann man zur Stundenweisen &Uuml;bersicht kommen. Durch klicken auf Anzahl werden einem alle Eint&auml;ge f&uuml;r den Pfad am Tag angezeigt.
-In der stundenweisen &Uuml;bersicht kann man ebenfalls auf Datum und Anzahl klicken. Datum f&uuml;hrt zur Minutenweisen &Uuml;bersicht. Anzahl zeigt einem alle Eintr&auml;ge im Intervall an. In der Minutenweisen &Uuml;bersicht kann man auf Anzahl klicken.
-Erneut werden alle Eintr&auml;ge im Intervall angezeigt.
+Tomcat Monitoring zeigt das Datum (Stunde am Heutigen Tag), sowie die Summe der Dauer in Millisekunden an und die Anzahl der Aufruf f&uuml;r einen Context Pfad an. Bitte beachte, das nur Aufruf angezeigt werden, die eine einstellbare Mindestdauer &uuml;berschreiten.
+Desweiteren werden keine CPU oder Memory Resourcen zugeordnet. &Uuml;ber das Datum (Stunde) kann man zur Minutenweisen &Uuml;bersicht kommen. Durch klicken auf Anzahl werden einem alle Eint&auml;ge f&uuml;r die Stunde angezeigt. Auch Dauer ist anklickbar. Dort wird nach IP-Adresse aufgeschl&uuml;sselt.
+In der Minutenweisen &Uuml;bersicht kann man ebenfalls auf Anzahl klicken. Das zeigt einem alle Eintr&auml;ge im Intervall an. In der IP &Uuml;bersicht ist eine IP Adresse anklickbar. Dann werden einem alle Eintr&auml;ge zur IP im Intervall angeziegt.
 </p>
 </div>
 <div id="meldung">
