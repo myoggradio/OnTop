@@ -746,12 +746,14 @@ public class Postgresql
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,2) = ?";
+        sql += " and ip = ?";
         sql += " order by datum desc";
         try 
         {
             stmt = con.prepareStatement(sql);
             stmt.setString(1,datum);
             stmt.setString(2,stunde);
+            stmt.setString(3,ip);
             rs = stmt.executeQuery();
             while (rs.next())
             {
