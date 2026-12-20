@@ -148,7 +148,7 @@ public class Postgresql
         String sql = "Select zeit,cpu";
         sql += " from cpuraw";
         sql += " where date(zeit) = current_date";
-        sql += " order by zeit";
+        sql += " order by zeit asc";
         try 
         {
             stmt = con.prepareStatement(sql);
