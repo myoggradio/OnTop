@@ -34,7 +34,8 @@
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   String ip = satz.getIp();
-  out.println("<td>" + ip + "</td>");
+  if (ip == null) out.println("<td>" + ip + "</td>");
+  else out.println("<td><a href=\"tomcatipdetail.do?datum=" + datu + "&ip=" + ip + "\">" + ip + "</a></td>");
   out.println("</tr>");
  }
 %>

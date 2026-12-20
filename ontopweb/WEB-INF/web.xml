@@ -17,6 +17,14 @@
    <url-pattern>/tomcatip.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TomcatIPDetailServlet</servlet-name>
+  <servlet-class>common.TomcatIPDetailServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatIPDetailServlet</servlet-name>
+   <url-pattern>/tomcatipdetail.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TomcatIntervalServlet</servlet-name>
   <servlet-class>common.TomcatIntervalServlet</servlet-class>
  </servlet>
