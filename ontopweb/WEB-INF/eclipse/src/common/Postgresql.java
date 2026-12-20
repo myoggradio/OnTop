@@ -701,6 +701,42 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzTomcatraw> selectTomcatIP(String datum,String stunde) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
+        ResultSet rs = null;
+        String sql = "Select count(*),sum(dauer),ip";
+        sql += " from tomcatraw";
+        sql += " where substring(datum,0,11) = ?";
+        sql += " and substring(datum,13,2) = ?";
+        sql += " group by ip";
+        sql += " order by ip";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setString(1,datum);
+            stmt.setString(2,stunde);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTomcatraw satz = new SatzTomcatraw();
+            	satz.setAnzahl(rs.getInt(1));
+            	satz.setDauer(rs.getInt(2));
+            	satz.setIp(rs.getString(3));
+            	satz.setDatum(datum + "--" + stunde);
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTomcatInterval:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzTomcatraw> selectTomcatIntervalMinute(String datum,String minute) 
     {
     	if (con == null) connect();

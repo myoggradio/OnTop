@@ -34,7 +34,7 @@
   String datu = satz.getDatum();
   out.println("<td><a href=\"tomcatminutenweise.do?stunde=" + datu + "&datum=" + datum + "\">" + datu + "</a></td>");
   int dauer = satz.getDauer();
-  out.println("<td>" + dauer + "</td>");
+  out.println("<td><a href=\"tomcatip.do?stunde=" + datu + "&datum=" + datum + "\">" + dauer + "</a></td>");
   int anzahl = satz.getAnzahl();
   out.println("<td><a href=\"tomcatinterval.do?stunde=" + datu + "&datum=" + datum + "\">" + anzahl + "</a></td>");
   out.println("</tr>");
