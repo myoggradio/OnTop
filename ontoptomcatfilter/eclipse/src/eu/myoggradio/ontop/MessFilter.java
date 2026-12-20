@@ -5,6 +5,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import jakarta.servlet.*; 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 public class MessFilter implements Filter
 {
 	private DateFormat df = new SimpleDateFormat("yyyy-MM-dd--HH-mm-ss");
@@ -26,7 +27,9 @@ public class MessFilter implements Filter
 			chain.doFilter(request, response);  
 			long ende = System.currentTimeMillis();
 			long dauer = ende - anfang;
-			if (dauer >= minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer,pfad,ip);
+			HttpServletResponse hresponse = (HttpServletResponse) response;
+			int status = hresponse.getStatus();
+			if (dauer >= minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer,pfad,ip,status);
 		}
 		catch (Exception e)
 		{
