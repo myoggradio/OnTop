@@ -26,7 +26,7 @@
 </form>
 <table>
 <%
- out.println("<tr><th>Datum</th><th>Dauer</th><th>IP-Adresse</th></tr>");
+ out.println("<tr><th>Datum</th><th>Dauer</th><th>IP-Adresse</th><th>Status Code</th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
@@ -37,9 +37,11 @@
   out.println("<td>" + dauer + "</td>");
   String ip = satz.getIp();
   out.println("<td>" + ip + "</td>");
+  Integer status = satz.getStatus();
+  out.println("<td>" + status + "</td>");
   String pfad = satz.getPfad();
   out.println("<td></td></tr><tr>");
-  out.println("<td colspan=3>" + pfad + "</td>");
+  out.println("<td colspan=4>" + pfad + "</td>");
   out.println("</tr>");
  }
 %>

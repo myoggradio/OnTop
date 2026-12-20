@@ -7,6 +7,11 @@ public class SatzTomcatraw
 	private String pfad = "";
 	private int anzahl = 0;
 	private String ip = "";
+	private Integer status = 0;
+	public void setStatus(Integer i)
+	{
+		status = i;
+	}
 	public void setIp(String s)
 	{
 		ip = s;
@@ -47,5 +52,8 @@ public class SatzTomcatraw
 	{
 		return ip;
 	}
-
+	public Integer getStatus()
+	{
+		return status;
+	}
 }
