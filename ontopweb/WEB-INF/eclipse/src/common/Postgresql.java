@@ -140,6 +140,36 @@ public class Postgresql
         }
         return msg;
     }
+    public ArrayList<SatzCpuraw> selectCpuHeute() 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzCpuraw> erg = new ArrayList<SatzCpuraw>();
+        ResultSet rs = null;
+        String sql = "Select zeit,cpu";
+        sql += " from cpuraw";
+        sql += " where date(zeit) = current_date";
+        sql += " order by zeit";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzCpuraw satz = new SatzCpuraw();
+            	satz.setZeit(rs.getTimestamp(1));
+            	satz.setCpu(rs.getDouble(2));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectCpuHeute:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzSammeln> selectSammelnBenutzerStundenweise(String benutzer,int tage) 
     {
      	benutzer = benutzer.strip();

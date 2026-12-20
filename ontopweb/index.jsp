@@ -14,6 +14,7 @@
  <img src="MyOggRadio.png" width="184" height="86"/>
 </div>
 <div id="mitte">
+<a href="cpugraphisch.jsp">CPU Heute grafisch</a><br/>
 <a href="sammelnsummiert.do">Sammeln summiert (Heute)</a><br/>
 <a href="tageswertesummiert.do">Tageswerte summiert</a><br/>
 <a href="sammelnstundenweise.do">Sammeln stundenweise (Heute)</a><br/>

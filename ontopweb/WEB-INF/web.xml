@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <web-app>
  <servlet>
+  <servlet-name>KurveServlet</servlet-name>
+  <servlet-class>common.KurveServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveServlet</servlet-name>
+   <url-pattern>/kurve.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TomcatServlet</servlet-name>
   <servlet-class>common.TomcatServlet</servlet-class>
  </servlet>
