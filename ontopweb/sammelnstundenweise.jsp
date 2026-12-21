@@ -47,7 +47,7 @@
 </table>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="sammelnstundenweisegrafisch.jsp">Grafik</a>
 </div>
 </body>
 </html>

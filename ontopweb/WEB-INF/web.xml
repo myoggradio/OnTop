@@ -9,6 +9,14 @@
    <url-pattern>/kurve.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>KurveSammelnStundenweiseServlet</servlet-name>
+  <servlet-class>common.KurveSammelnStundenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveSammelnStundenweiseServlet</servlet-name>
+   <url-pattern>/kurvesammelnstundenweise.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>CpuGrafischServlet</servlet-name>
   <servlet-class>common.CpuGrafischServlet</servlet-class>
  </servlet>
