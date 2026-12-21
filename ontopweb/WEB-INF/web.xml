@@ -17,6 +17,14 @@
    <url-pattern>/kurvesammelnstundenweise.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>KurveTomcatStundenweiseServlet</servlet-name>
+  <servlet-class>common.KurveTomcatStundenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveTomcatStundenweiseServlet</servlet-name>
+   <url-pattern>/kurvetomcatstundenweise.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>CpuGrafischServlet</servlet-name>
   <servlet-class>common.CpuGrafischServlet</servlet-class>
  </servlet>

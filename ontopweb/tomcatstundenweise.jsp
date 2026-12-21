@@ -43,7 +43,7 @@
 </table>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="tomcatstundenweisegrafik.jsp">Grafik</a>
 </div>
 </body>
 </html>
