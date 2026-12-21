@@ -38,7 +38,7 @@
 </table>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="tageswertesummiertgrafik.jsp">Grafik</a>
 </div>
 </body>
 </html>
