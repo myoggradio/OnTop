@@ -9,6 +9,14 @@
    <url-pattern>/kurve.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>CpuGrafischServlet</servlet-name>
+  <servlet-class>common.CpuGrafischServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>CpuGrafischServlet</servlet-name>
+   <url-pattern>/cpugrafisch.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TomcatServlet</servlet-name>
   <servlet-class>common.TomcatServlet</servlet-class>
  </servlet>

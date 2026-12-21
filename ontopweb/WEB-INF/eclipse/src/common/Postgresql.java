@@ -140,14 +140,14 @@ public class Postgresql
         }
         return msg;
     }
-    public ArrayList<SatzCpuraw> selectCpuHeute() 
+    public ArrayList<SatzCpuraw> selectCpuHeute(int tageminus) 
     {
     	if (con == null) connect();
     	ArrayList<SatzCpuraw> erg = new ArrayList<SatzCpuraw>();
         ResultSet rs = null;
         String sql = "Select zeit,cpu";
         sql += " from cpuraw";
-        sql += " where date(zeit) = current_date";
+        sql += " where date(zeit) = current_date - " + tageminus;
         sql += " order by zeit asc";
         try 
         {

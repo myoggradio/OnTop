@@ -23,6 +23,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 @SuppressWarnings("serial")
 public class KurveServlet extends HttpServlet
@@ -32,15 +33,20 @@ public class KurveServlet extends HttpServlet
     {
     	req.setCharacterEncoding("UTF-8"); // Wichtig !!!
     	ServletContext context = this.getServletContext();
+    	HttpSession session = req.getSession();
+    	int tageminus = 0;
+    	Object obj = session.getAttribute("grafischtageminus");
+    	if (obj != null) tageminus = (int)obj;
     	Postgresql postgresql = new Postgresql(context);
-    	ArrayList<SatzCpuraw> cpuraw = postgresql.selectCpuHeute();
+    	ArrayList<SatzCpuraw> cpuraw = postgresql.selectCpuHeute(tageminus);
     	postgresql.close();
     	try
     	{
     		// SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd:HH-mm-ss");
     		ZoneId zoneId = ZoneId.systemDefault();
     		Locale locale = Locale.of("de","DE");
-    		SimpleTimeZone cet = new SimpleTimeZone(1 * 60 * 60 * 1000,"Europe/Berlin");
+    		//SimpleTimeZone cet = new SimpleTimeZone(1 * 60 * 60 * 1000,"Europe/Berlin");
+      		SimpleTimeZone cet = new SimpleTimeZone(0,"Europe/Berlin");
 	    	TimeSeries series = new TimeSeries("CPU");
 	    	Second second = new Second();
 	    	Date vorheriges = null;

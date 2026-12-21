@@ -6,6 +6,11 @@
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <link href="tageswertesummiert.css" rel="stylesheet" type="text/css" />
 </head>
+<%
+ int tageminus = 0;
+ Object obj = session.getAttribute("grafischtageminus");
+ if (obj != null) tageminus = (int)obj;
+%>
 <body>
 <div id="kopf" class="center">
 <h1>OnTopWeb # <% out.println(Version.getVersion()); %></h1>
@@ -15,6 +20,11 @@
  <img src="MyOggRadio.png" width="184" height="86"/>
 </div>
 <div id="mitte">
+<form action="cpugrafisch.do">
+    <label for="tage">Heute - </label> 
+    <input type="text" name="grafischtageminus" id="grafischtageminus" maxlength="4" value="<% out.println("" + tageminus); %>">
+    <button type="submit">Senden</button>
+</form>
 <img src="kurve.png">
 </div>
 <div id="meldung">
