@@ -118,6 +118,7 @@ public class Postgresql
         String sql1 = "delete from sammeln where date(zeit) < current_date - 366";
         String sql2 = "delete from tageswerte where zeit < current_date - 366";
         String sql3 = "delete from tomcatraw where datum < ?";
+        String sql4 = "delete from cpuraw where date(zeit) < current_date - 366";
         try 
         {
             stmt = con.prepareStatement(sql1);
@@ -130,6 +131,9 @@ public class Postgresql
             stmt.setString(1,sjetzt);
             int anzahl3 = stmt.executeUpdate();
             msg = msg + " + " + anzahl3;
+            stmt = con.prepareStatement(sql4);
+            int anzahl4 = stmt.executeUpdate();
+            msg = msg + " + " + anzahl4;
             stmt.close();
         } 
         catch (Exception e) 
