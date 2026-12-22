@@ -19,7 +19,8 @@
 Auf dieser Seite wird eine mit JFreeChart generierte Grafik angezeigt. Auf der x-Achse ist die Zeit aufgetragen, auf der y-Achse die CPU in Prozent einer CPU.
 Wenn der Rechner mehrere CPU hat, kann auch ein Wert gro&szlig;er 100 angezeigt werden. Bei mir sind es Beispielsweise 4 CPU also geht die y-Achse bis 400.
 Die Uhrzeit wird nur korrekt dargestellt, wenn im Linux und in der Postgresql Datenbank die richtige Zeitzone eingestellt ist. F&uuml;r Linux lautet der Befehl "sudo timedatectl set-timezone Europe/Berlin". 
-Im psql stellt man die Zeitzone mittels "SET TIME ZONE 'Europe/Berlin';" ein. Aber vorsicht! Haben Sie Anwendungen die eine andere Zeitzone ben&ouml;tigen, funktionieren diese evtl. nicht mehr richtig.
+Im psql stellt man die Zeitzone mittels "SET TIME ZONE 'Europe/Berlin';" ein. Aber Vorsicht! Haben Sie Anwendungen die eine andere Zeitzone ben&ouml;tigen, funktionieren diese evtl. nicht mehr richtig.
+&Uuml;ber das Formular oberhalb der Grafik kann man tageweise in der Zeit zur&uuml;ck gehen. Hier ist die Anzahl Tage anzugeben, die man in die Vergangenheit will.
 </p>
 </div>
 <div id="meldung">
