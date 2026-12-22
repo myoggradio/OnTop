@@ -139,7 +139,7 @@ public class Postgres
     public void insert_select()
     {
     	if (con == null) connect();
-    	String sql = "insert into tageswerte select current_date - 1,count(*),sum(cpu),benutzer,befehl from sammeln where date(zeit) = current_date - 1 group by benutzer,befehl";
+    	String sql = "insert into tageswerte select current_date - 1,count(*),sum(cpu),benutzer,befehl from sammeln where date(timezone('Europe/Berlin',zeit)) = current_date - 1 group by benutzer,befehl";
         try 
         {
         	Protokol.write(sql);
