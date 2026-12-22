@@ -18,7 +18,7 @@
 <img src="kurvesammelnsummiert.png">
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>#<a href="sammelnsummiert.do">Text</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="sammelnsummiert.do">Text</a>#<a href="sammelnsummiertgrafik_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>

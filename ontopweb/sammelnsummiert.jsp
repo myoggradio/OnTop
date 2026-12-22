@@ -50,7 +50,7 @@
 </table>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>#<a href="sammelnsummiertgrafik.jsp">Grafik</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="sammelnsummiertgrafik.jsp">Grafik</a>#<a href="sammelnsummiert_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>

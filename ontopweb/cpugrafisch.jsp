@@ -28,7 +28,7 @@
 <img src="kurve.png">
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="cpugrafisch_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>
