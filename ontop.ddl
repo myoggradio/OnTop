@@ -28,7 +28,7 @@ SET default_table_access_method = heap;
 --
 
 CREATE TABLE public.cpuraw (
-    zeit timestamp without time zone NOT NULL,
+    zeit timestampz NOT NULL,
     cpu double precision NOT NULL
 );
 
@@ -40,7 +40,7 @@ ALTER TABLE public.cpuraw OWNER TO postgres;
 --
 
 CREATE TABLE public.sammeln (
-    zeit timestamp without time zone NOT NULL,
+    zeit timestampz NOT NULL,
     cpu double precision NOT NULL,
     mem double precision NOT NULL,
     benutzer character(8) NOT NULL,
