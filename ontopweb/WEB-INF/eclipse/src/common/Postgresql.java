@@ -115,10 +115,10 @@ public class Postgresql
     	int yyyy = Integer.parseInt(syyyy)-1;
     	String sjetzt = yyyy + df2.format(jetzt);
     	String msg = "Anzahl geloeschter Saetze: ";
-        String sql1 = "delete from sammeln where date(zeit) < current_date - 366";
+        String sql1 = "delete from sammeln where date(timezone('Europe/Berlin',zeit)) < current_date - 366";
         String sql2 = "delete from tageswerte where zeit < current_date - 366";
         String sql3 = "delete from tomcatraw where datum < ?";
-        String sql4 = "delete from cpuraw where date(zeit) < current_date - 366";
+        String sql4 = "delete from cpuraw where date(timezone('Europe/Berlin',zeit)) < current_date - 366";
         try 
         {
             stmt = con.prepareStatement(sql1);
@@ -151,7 +151,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select zeit,cpu";
         sql += " from cpuraw";
-        sql += " where date(zeit) = current_date - " + tageminus;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tageminus;
         sql += " order by zeit asc";
         try 
         {
@@ -182,7 +182,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select sum(cpu)/count(*),count(*),benutzer,extract(hour from zeit)";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " and (benutzer = ? or benutzer = ?)";
         sql += " group by benutzer,extract(hour from zeit)";
         sql += " order by benutzer,extract(hour from zeit) desc";
@@ -218,7 +218,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select zeit,cpu,mem,benutzer,befehl";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " and extract(hour from zeit) = ?";
         sql += " and extract(minute from zeit) = ?";
         sql += " order by zeit desc";
@@ -256,7 +256,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select sum(cpu)/count(*),max(mem),count(*),extract(minute from zeit)";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " and extract(hour from zeit) = ?";
         sql += " group by extract(minute from zeit)";
         sql += " order by extract(minute from zeit) desc";
@@ -291,7 +291,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select sum(cpu)/count(*),max(mem),count(*),extract(hour from zeit)";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " group by extract(hour from zeit)";
         sql += " order by extract(hour from zeit) desc";
         try 
@@ -326,7 +326,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select zeit,cpu,mem,benutzer,befehl";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " and (benutzer = ? or benutzer = ?)";
         sql += " and extract(hour from zeit) = ?";
         sql += " order by zeit desc";
@@ -364,7 +364,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select sum(cpu)/count(*),sum(mem)/count(*),count(*),benutzer,befehl";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " group by benutzer,befehl";
         sql += " order by sum(cpu) desc";
         try 
@@ -398,7 +398,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select sum(cpu)/count(*),sum(mem)/count(*),count(*),benutzer";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " group by benutzer";
         sql += " order by sum(cpu) desc";
         try 
@@ -431,7 +431,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select zeit,cpu,mem,benutzer,befehl";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " order by mem desc";
         sql += " limit 10";
         try 
@@ -465,7 +465,7 @@ public class Postgresql
         ResultSet rs = null;
         String sql = "Select zeit,cpu,mem,benutzer,befehl";
         sql += " from sammeln";
-        sql += " where date(zeit) = current_date - " + tage;
+        sql += " where date(timezone('Europe/Berlin',zeit)) = current_date - " + tage;
         sql += " order by cpu desc";
         sql += " limit 10";
         try 

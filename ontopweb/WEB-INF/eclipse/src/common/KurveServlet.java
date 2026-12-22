@@ -45,8 +45,8 @@ public class KurveServlet extends HttpServlet
     		// SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd:HH-mm-ss");
     		ZoneId zoneId = ZoneId.systemDefault();
     		Locale locale = Locale.of("de","DE");
-    		//SimpleTimeZone cet = new SimpleTimeZone(1 * 60 * 60 * 1000,"Europe/Berlin");
-      		SimpleTimeZone cet = new SimpleTimeZone(0,"Europe/Berlin");
+    		SimpleTimeZone cet = new SimpleTimeZone(1 * 60 * 60 * 1000,"Europe/Berlin");
+      		//SimpleTimeZone cet = new SimpleTimeZone(0,"Europe/Berlin");
 	    	TimeSeries series = new TimeSeries("CPU");
 	    	Second second = new Second();
 	    	Date vorheriges = null;

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 1msqgpCAbcl601LspbWFSsUNpeoy4zxH1KiKjTnk0cjRdnAfRyjFOPN10KUz3zj
+\restrict 03oeICF04bFOZRbfxV4Mqy1EMcCOXtHbfDounhXHXbAA5vzYfxhXFoaO0tiFNDT
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -28,7 +28,7 @@ SET default_table_access_method = heap;
 --
 
 CREATE TABLE public.cpuraw (
-    zeit timestampz NOT NULL,
+    zeit timestamp with time zone NOT NULL,
     cpu double precision NOT NULL
 );
 
@@ -40,7 +40,7 @@ ALTER TABLE public.cpuraw OWNER TO postgres;
 --
 
 CREATE TABLE public.sammeln (
-    zeit timestampz NOT NULL,
+    zeit timestamp with time zone NOT NULL,
     cpu double precision NOT NULL,
     mem double precision NOT NULL,
     benutzer character(8) NOT NULL,
@@ -84,7 +84,7 @@ ALTER TABLE public.tomcatraw OWNER TO postgres;
 -- Name: i01; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX i01 ON public.sammeln USING btree (date(zeit));
+CREATE INDEX i01 ON public.sammeln USING btree (date(timezone('Europe/Berlin'::text, zeit)));
 
 
 --
@@ -98,7 +98,7 @@ CREATE INDEX i02 ON public.tomcatraw USING btree ("substring"((datum)::text, 0, 
 -- Name: i03; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX i03 ON public.cpuraw USING btree (date(zeit));
+CREATE INDEX i03 ON public.cpuraw USING btree (date(timezone('Europe/Berlin'::text, zeit)));
 
 
 --
@@ -133,5 +133,5 @@ GRANT ALL ON TABLE public.tomcatraw TO ontop;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 1msqgpCAbcl601LspbWFSsUNpeoy4zxH1KiKjTnk0cjRdnAfRyjFOPN10KUz3zj
+\unrestrict 03oeICF04bFOZRbfxV4Mqy1EMcCOXtHbfDounhXHXbAA5vzYfxhXFoaO0tiFNDT
 
