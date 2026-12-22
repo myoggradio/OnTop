@@ -9,6 +9,14 @@
    <url-pattern>/kurve.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>KurveSammelnSummiertServlet</servlet-name>
+  <servlet-class>common.KurveSammelnSummiertServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveSammelnSummiertServlet</servlet-name>
+   <url-pattern>/kurvesammelnsummiert.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>KurveTageswerteSummiertServlet</servlet-name>
   <servlet-class>common.KurveTageswerteSummiertServlet</servlet-class>
  </servlet>

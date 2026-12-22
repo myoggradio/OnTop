@@ -391,6 +391,39 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzSammeln> selectSammelnSummiertKurve(int tage) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzSammeln> erg = new ArrayList<SatzSammeln>();
+        ResultSet rs = null;
+        String sql = "Select sum(cpu)/count(*),sum(mem)/count(*),count(*),benutzer";
+        sql += " from sammeln";
+        sql += " where date(zeit) = current_date - " + tage;
+        sql += " group by benutzer";
+        sql += " order by sum(cpu) desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzSammeln satz = new SatzSammeln();
+            	satz.setCpu(rs.getDouble(1));
+            	satz.setMem(rs.getDouble(2));
+            	satz.setAnzahl(rs.getInt(3));
+            	satz.setBenutzer(rs.getString(4));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectSammelnSummiertKurve:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzSammeln> selectMemoryTop10(int tage) 
     {
     	if (con == null) connect();
