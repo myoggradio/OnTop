@@ -26,7 +26,12 @@
 <a href="tomcatstundenweise.do">Tomcat Monitoring</a><br/>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a> <a href="hilfe.jsp">Hilfe</a>
+<%
+ HttpServletRequest hrequest = (HttpServletRequest) request;
+ String ip = hrequest.getRemoteAddr();
+%<
+ <a href="impressum.jsp">Impressum</a>#<a href="hilfe.jsp">Hilfe</a><br/>
+ Deine IP-Adresse: <% out.println(ip); %> <br/>
 </div>
 </body>
 </html>

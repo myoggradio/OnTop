@@ -18,7 +18,7 @@
 <img src="kurvetageswertesummiert.png">
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>#<a href="tageswertesummiert.do">Text</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="tageswertesummiert.do">Text</a>#<a href="tageswertesummiertgrafik_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>

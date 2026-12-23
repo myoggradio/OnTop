@@ -19,7 +19,7 @@
 Die Sammel Task sammelt im 15 Sekunden Takt (einstellbar) und schreibt in die Postgresql Tabelle sammeln. Einmal am Tag werden die Eint&auml;ge zusammengefasst und in die Tablle tageswerte gestellt.
 Das SQL dazu:<br/>
 insert into tageswerte select current_date - 1,count(*),sum(cpu),benutzer,befehl from sammeln where date(timezone('Europe/Berlin',zeit)) = current_date - 1 group by benutzer,befehl;<br/>
-Aus tageswerte wird hier eine Tabelle erzeugt. Die Spalten sind CPU, Anzahl und Benutzer. CPU ist die komplette CPU über alle Tage. Ebenso ist Anzahl die komplette Anzahl aller gesammelten Intervalle.
+Aus tageswerte wird hier eine Tabelle erzeugt. Die Spalten sind CPU, Anzahl und Benutzer. CPU ist die durchschnittliche CPU über alle Tage. Ebenso ist Anzahl die komplette Anzahl aller gesammelten Intervalle.
 </p>
 </div>
 <div id="meldung">
