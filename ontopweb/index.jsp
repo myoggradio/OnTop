@@ -27,9 +27,8 @@
 </div>
 <div id="meldung">
 <%
- HttpServletRequest hrequest = (HttpServletRequest) request;
- String ip = hrequest.getRemoteAddr();
-%<
+ String ip = request.getRemoteAddr();
+%>
  <a href="impressum.jsp">Impressum</a>#<a href="hilfe.jsp">Hilfe</a><br/>
  Deine IP-Adresse: <% out.println(ip); %> <br/>
 </div>
