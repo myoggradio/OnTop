@@ -26,12 +26,12 @@
   out.println("<tr>");
   SatzTageswerte satz = saetze.get(i);
   Date zeit = satz.getZeit();
-  out.println("<td>" + zeit + "</td>");
+  String benutzer = satz.getBenutzer();
+  out.println("<td><a href=\"tageswertebefehl.do?benutzer=" + benutzer + "&zeit=" + zeit + "\">" + zeit + "</a></td>");
   double cpu = satz.getCpu();
   out.println("<td>" + Util.round(cpu) + "</td>");
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
-  String benutzer = satz.getBenutzer();
   out.println("<td>" + benutzer + "</td>");
   out.println("</tr>");
  }

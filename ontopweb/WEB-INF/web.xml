@@ -137,6 +137,14 @@
    <url-pattern>/tageswerte.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TageswerteBefehlServlet</servlet-name>
+  <servlet-class>common.TageswerteBefehlServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TageswerteBefehlServlet</servlet-name>
+   <url-pattern>/tageswertebefehl.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TageswerteSummiertServlet</servlet-name>
   <servlet-class>common.TageswerteSummiertServlet</servlet-class>
  </servlet>
