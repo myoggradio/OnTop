@@ -498,9 +498,10 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTageswerte> erg = new ArrayList<SatzTageswerte>();
         ResultSet rs = null;
-        String sql = "Select zeit,cpu,anzahl,benutzer,befehl";
+        String sql = "Select zeit,sum(cpu),sum(anzahl)";
         sql += " from tageswerte";
         sql += " where (benutzer = ? or benutzer = ?)";
+        sql += " group by zeit";
         sql += " order by zeit desc";
         try 
         {
@@ -514,8 +515,7 @@ public class Postgresql
             	satz.setZeit(rs.getDate(1));
             	satz.setCpu(rs.getDouble(2));
             	satz.setAnzahl(rs.getInt(3));
-            	satz.setBenutzer(rs.getString(4));
-            	satz.setBefehl(rs.getString(5));
+            	satz.setBenutzer(benutzer);
             	erg.add(satz);
             }
             rs.close();
