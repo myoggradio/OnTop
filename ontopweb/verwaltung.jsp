@@ -18,7 +18,7 @@
 <a href="tageswerteaktualisieren.do">Tageswerte aktualisieren (f&uuml;r ungeduldige)</a><br/>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a> 
+ <a href="impressum.jsp">Impressum</a>#<a href="verwaltung_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>
