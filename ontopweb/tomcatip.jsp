@@ -42,7 +42,11 @@
 </table>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>#<a href="tomcatip_hilfe.jsp">Hilfe</a>
+<%
+ String ip = request.getRemoteAddr();
+%>
+<a href="impressum.jsp">Impressum</a>#<a href="tomcatip_hilfe.jsp">Hilfe</a>
+Deine IP-Adresse: <% out.println(ip); %> <br/>
 </div>
 </body>
 </html>
