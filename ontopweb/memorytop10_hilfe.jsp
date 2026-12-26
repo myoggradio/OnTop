@@ -19,7 +19,7 @@
 F&uuml;r den heutigen Tag werden die 10 gr&ouml;&szlig;ten Memory Verbraucher angezeigt.
 Bitte beachten Sie, das nur Eint&auml;ge f&uuml;r Befehle gemacht werden, die einen mindest CPU Verbrauch haben.
 Wenn also ein Befehl zwar sehr viel Memory aber keine CPU verbraucht, wird er hier nicht angezeigt.
-Im Formular kann man eine Anzahl Tage angeben, die man in der Zeit zur&uml;ck m&ouml;chte.
+Im Formular kann man eine Anzahl Tage angeben, die man in der Zeit zur&uuml;ck m&ouml;chte.
 </p>
 </div>
 <div id="meldung">
