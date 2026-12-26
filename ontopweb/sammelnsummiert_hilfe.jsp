@@ -17,7 +17,7 @@
 <div id="mitte">
 <p>
 Hier sehen Sie ein Formular, in dem Sie eine Zahl eingeben k&ouml;nnen. Dies ist die Anzahl Tage, die Sie vom heutigen Tag gerechnet in die Vergangenheit gehen.
-Unterhalb des Formulars ist eine Tabelle zu sehen. Diese hat die Spalten CPU, Memory, Anzahl und Benutzer. Die CPU ist der Durchschitt über alle gesammelten Intervalle zum Benutzer in Sekunden.
+Unterhalb des Formulars ist eine Tabelle zu sehen. Diese hat die Spalten CPU, Memory, Anzahl und Benutzer. Die CPU ist der Durchschitt über alle gesammelten Intervalle zum Benutzer in Prozent einer CPU.
 Während Memory das Maximum des Memories in Prozent des gesamten verf&uuml;gbaren Speichers ist. Dieser Wert kann daher 100 nicht &uuml;berschreiten. Anzahl ist die Anzahl der gesammelten Intervalle.
 Die Sammeltask ist so eingestellt, das sie alle 15 Sekunden sammelt (einstellbar).
 </p>
