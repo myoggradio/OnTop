@@ -42,7 +42,7 @@
 </table>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="tomcatip_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>

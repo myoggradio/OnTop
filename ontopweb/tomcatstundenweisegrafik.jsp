@@ -18,7 +18,7 @@
 <img src="kurvetomcatstundenweise.png">
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>#<a href="tomcatstundenweise.do">Text</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="tomcatstundenweise.do">Text</a>#<a href="tomcatstundenweisegrafik_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>

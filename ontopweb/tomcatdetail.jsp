@@ -19,11 +19,6 @@
  <img src="MyOggRadio.png" width="184" height="86"/>
 </div>
 <div id="mitte">
-<form action="tomcat.do">
-    <label for="datum">Datum JJJJ-MM-TT</label> 
-    <input type="text" name="datum" id="datum" maxlength="10" value="<% out.println(datum); %>">
-    <button type="submit">Senden</button>
-</form>
 <table>
 <%
  out.println("<tr><th>Datum</th><th>Dauer</th><th>IP-Adresse</th><th>Status Code</th></tr>");
@@ -48,7 +43,7 @@
 </table>
 </div>
 <div id="meldung">
- <a href="impressum.jsp">Impressum</a>
+ <a href="impressum.jsp">Impressum</a>#<a href="tomcatdetail_hilfe.jsp">Hilfe</a>
 </div>
 </body>
 </html>
