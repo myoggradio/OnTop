@@ -8,6 +8,11 @@ public class SatzTomcatraw
 	private int anzahl = 0;
 	private String ip = "";
 	private Integer status = 0;
+	private Integer cpu = 0;
+	public void setCpu(Integer i)
+	{
+		cpu = i;
+	}
 	public void setStatus(Integer i)
 	{
 		status = i;
@@ -55,5 +60,9 @@ public class SatzTomcatraw
 	public Integer getStatus()
 	{
 		return status;
+	}
+	public Integer getCpu()
+	{
+		return cpu;
 	}
 }

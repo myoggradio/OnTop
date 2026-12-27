@@ -26,7 +26,7 @@
 </form>
 <table>
 <%
- out.println("<tr><th>Datum(Stunde)</th><th>SUM(Dauer)</th><th>Anzahl</th><th></th></tr>");
+ out.println("<tr><th>Datum(Stunde)</th><th>SUM(Dauer)</th><th>SUM(CPU)</th><th>Anzahl</th><th></th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
@@ -35,6 +35,8 @@
   out.println("<td><a href=\"tomcatminutenweise.do?stunde=" + datu + "&datum=" + datum + "\">" + datu + "</a></td>");
   int dauer = satz.getDauer();
   out.println("<td><a href=\"tomcatip.do?stunde=" + datu + "&datum=" + datum + "\">" + dauer + "</a></td>");
+  int cpu = satz.getCpu();
+  out.println("<td>" + cpu + "</td>");
   int anzahl = satz.getAnzahl();
   out.println("<td><a href=\"tomcatinterval.do?stunde=" + datu + "&datum=" + datum + "\">" + anzahl + "</a></td>");
   out.println("</tr>");

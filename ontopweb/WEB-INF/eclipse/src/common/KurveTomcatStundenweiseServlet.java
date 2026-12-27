@@ -33,19 +33,23 @@ public class KurveTomcatStundenweiseServlet extends HttpServlet
     	{
     		XYSeries anzahl = new XYSeries("Anzahl");
     		XYSeries dauer = new XYSeries("Dauer");
+    		XYSeries cpu = new XYSeries("CPU");
   	    	for (int i=0;i<saetze.size();i++)
 	    	{
 	    		SatzTomcatraw satz = saetze.get(i);
 	    		int idauer = satz.getDauer();
+	    		int icpu = satz.getCpu();
 	    		int ianzahl = satz.getAnzahl();
 	    		String sdatum = satz.getDatum();
 	    		int idatum = Integer.parseInt(sdatum);
 	    		anzahl.add(idatum,ianzahl);
 	    		dauer.add(idatum,idauer);
+	    		cpu.add(idatum,icpu);
 	    	}
 	    	XYSeriesCollection dataset = new XYSeriesCollection();
 	    	dataset.addSeries(anzahl);
 	    	dataset.addSeries(dauer);
+	    	dataset.addSeries(cpu);
 	    	OutputStream out = resp.getOutputStream();
 	    	JFreeChart chart = ChartFactory.createXYLineChart("Anzahl/Dauer","Stunde","",dataset);
 	    	resp.setContentType("image/png");

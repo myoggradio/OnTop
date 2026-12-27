@@ -16,7 +16,7 @@
 </div>
 <div id="mitte">
 <p>
-Pro Tag - Datum &uuml;ber Formular einstellbar - wird je Stunde des Tages die Summe der Dauer aller Aufrufe im Tomcat in Millisekunden sowie die Anzahl Aufrufe angezeigt.
+Pro Tag - Datum &uuml;ber Formular einstellbar - wird je Stunde des Tages die Summe der Dauer aller Aufrufe im Tomcat in Millisekunden, die Summe der CPU Zeit in Millisekunden sowie die Anzahl Aufrufe angezeigt.
 Anklickbar sind Datum(Stunde), SUM(Dauer) und Anzahl.
 Datum(Stunde) f&uuml;hrt zur Minutenweise &Uuml;bersicht.
 SUM(Dauer) schl&uuml;sselt nach IP-Adresse auf.

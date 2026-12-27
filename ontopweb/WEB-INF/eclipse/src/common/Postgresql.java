@@ -695,7 +695,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select count(*),sum(dauer),pfad";
+        String sql = "Select count(*),sum(dauer),pfad,sum(cpu)";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " group by pfad";
@@ -712,6 +712,7 @@ public class Postgresql
             	satz.setDauer(rs.getInt(2));
             	satz.setPfad(rs.getString(3));
             	satz.setDatum(datum);
+            	satz.setCpu(rs.getInt(4));
             	erg.add(satz);
             }
             rs.close();
@@ -729,7 +730,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,pfad,ip,status";
+        String sql = "Select datum,dauer,pfad,ip,status,cpu";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and pfad = ?";
@@ -749,6 +750,7 @@ public class Postgresql
             	satz.setDatum(rs.getString(1));
             	satz.setIp(rs.getString(4));
             	satz.setStatus(rs.getInt(5));
+            	satz.setCpu(rs.getInt(6));
             	erg.add(satz);
             }
             rs.close();
@@ -766,7 +768,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select count(*),substring(datum,13,2),sum(dauer)";
+        String sql = "Select count(*),substring(datum,13,2),sum(dauer),sum(cpu)";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " group by substring(datum,13,2)";
@@ -782,6 +784,7 @@ public class Postgresql
             	satz.setAnzahl(rs.getInt(1));
             	satz.setDauer(rs.getInt(3));
             	satz.setDatum(rs.getString(2));
+            	satz.setCpu(rs.getInt(4));
             	erg.add(satz);
             }
             rs.close();
@@ -799,7 +802,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select count(*),status,sum(dauer)";
+        String sql = "Select count(*),status,sum(dauer),sum(cpu)";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " group by status";
@@ -815,6 +818,7 @@ public class Postgresql
             	satz.setAnzahl(rs.getInt(1));
             	satz.setStatus(rs.getInt(2));
             	satz.setDauer(rs.getInt(3));
+            	satz.setCpu(rs.getInt(4));
             	satz.setDatum(datum);
             	erg.add(satz);
             }
@@ -833,7 +837,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select count(*),substring(datum,16,2),sum(dauer)";
+        String sql = "Select count(*),substring(datum,16,2),sum(dauer),sum(cpu)";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,2) = ?";
@@ -851,6 +855,7 @@ public class Postgresql
             	satz.setAnzahl(rs.getInt(1));
             	satz.setDauer(rs.getInt(3));
             	satz.setDatum(stunde + ":" + rs.getString(2));
+            	satz.setCpu(rs.getInt(4));
             	erg.add(satz);
             }
             rs.close();
@@ -868,7 +873,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,pfad,ip,status";
+        String sql = "Select datum,dauer,pfad,ip,status,cpu";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,2) = ?";
@@ -887,6 +892,7 @@ public class Postgresql
             	satz.setPfad(rs.getString(3));
             	satz.setIp(rs.getString(4));
             	satz.setStatus(rs.getInt(5));
+            	satz.setCpu(rs.getInt(6));
             	erg.add(satz);
             }
             rs.close();
@@ -904,7 +910,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select count(*),sum(dauer),ip";
+        String sql = "Select count(*),sum(dauer),ip,sum(cpu)";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,2) = ?";
@@ -923,6 +929,7 @@ public class Postgresql
             	satz.setDauer(rs.getInt(2));
             	satz.setIp(rs.getString(3));
             	satz.setDatum(datum + "--" + stunde);
+            	satz.setCpu(rs.getInt(4));
             	erg.add(satz);
             }
             rs.close();
@@ -940,7 +947,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,ip,pfad,status";
+        String sql = "Select datum,dauer,ip,pfad,status,cpu";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,2) = ?";
@@ -961,6 +968,7 @@ public class Postgresql
             	satz.setIp(rs.getString(3));
             	satz.setPfad(rs.getString(4));
             	satz.setStatus(rs.getInt(5));
+            	satz.setCpu(rs.getInt(6));
             	erg.add(satz);
             }
             rs.close();
@@ -978,7 +986,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,ip,pfad,status";
+        String sql = "Select datum,dauer,ip,pfad,status,cpu";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and pfad = ?";
@@ -997,6 +1005,7 @@ public class Postgresql
             	satz.setIp(rs.getString(3));
             	satz.setPfad(rs.getString(4));
             	satz.setStatus(rs.getInt(5));
+            	satz.setCpu(rs.getInt(6));
             	erg.add(satz);
             }
             rs.close();
@@ -1014,7 +1023,7 @@ public class Postgresql
     	if (con == null) connect();
     	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
         ResultSet rs = null;
-        String sql = "Select datum,dauer,pfad,ip,status";
+        String sql = "Select datum,dauer,pfad,ip,status,cpu";
         sql += " from tomcatraw";
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,5) = ?";
@@ -1033,6 +1042,7 @@ public class Postgresql
             	satz.setPfad(rs.getString(3));
             	satz.setIp(rs.getString(4));
             	satz.setStatus(rs.getInt(5));
+            	satz.setCpu(rs.getInt(6));
             	erg.add(satz);
             }
             rs.close();
