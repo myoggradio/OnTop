@@ -65,6 +65,22 @@
    <url-pattern>/kurvetomcatstundenweise.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>KurveTomcatMinutenweiseServlet</servlet-name>
+  <servlet-class>common.KurveTomcatMinutenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveTomcatMinutenweiseServlet</servlet-name>
+   <url-pattern>/kurvetomcatminutenweise.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
+  <servlet-name>KurveTomcatIPServlet</servlet-name>
+  <servlet-class>common.KurveTomcatIPServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveTomcatIPServlet</servlet-name>
+   <url-pattern>/kurvetomcatip.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>CpuGrafischServlet</servlet-name>
   <servlet-class>common.CpuGrafischServlet</servlet-class>
  </servlet>

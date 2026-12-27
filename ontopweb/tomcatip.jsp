@@ -45,7 +45,7 @@
 <%
  String ip = request.getRemoteAddr();
 %>
-<a href="impressum.jsp">Impressum</a>#<a href="tomcatip_hilfe.jsp">Hilfe</a>
+<a href="impressum.jsp">Impressum</a>#<a href="tomcatipgrafik.jsp">Grafik</a>#<a href="tomcatip_hilfe.jsp">Hilfe</a><br/>
 Deine IP-Adresse: <% out.println(ip); %> <br/>
 </div>
 </body>
