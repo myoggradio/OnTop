@@ -24,6 +24,7 @@
 <a href="verwaltung.jsp">Verwaltung</a><br/>
 <hr/>
 <a href="tomcatstundenweise.do">Tomcat Monitoring</a><br/>
+<a href="tomcatstatuscodes.do">Tomcat Status Codes</a><br/>
 </div>
 <div id="meldung">
 <%
