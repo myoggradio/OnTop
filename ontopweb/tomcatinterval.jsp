@@ -36,8 +36,9 @@
   Integer status = satz.getStatus();
   out.println("<td>" + status + "</td>");
   String pfad = satz.getPfad();
-  out.println("<td></td></tr><tr>");
-  out.println("<td colspan=3>" + pfad + "</td>");
+  out.println("</tr><tr>");
+  // out.println("<td colspan=4>" + pfad + "</td>");
+  out.println("<td colspan=4>" + "<a href=\"tomcatpfad.do?pfad=" + pfad + "&datum=" + datum + "\">" + pfad + "</a></td>");
   out.println("</tr>");
  }
 %>

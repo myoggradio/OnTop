@@ -20,6 +20,7 @@ Hier wird je Aufruf im Tomcat eine Doppelzeile angezeigt.
 In der ersten Zeile sind Datum, Dauer in Millisekunden, IP-Adresse des Aufrufenden und der HTTP-Statuscode angezeigt.
 Statuscode sind beispielsweise: 200 Alles ok, 302 Die Seite ist temporär woanders, 404 Seite nicht gefunden.
 In der Zweiten Zeile steht der aufgerufene Pfad im Tomcat ohne Parameter.
+Anklickbar ist der Pfad. Es werden alle Aufrufe des Tages zu diesem Pfad angezeigt.
 </p>
 </div>
 <div id="meldung">

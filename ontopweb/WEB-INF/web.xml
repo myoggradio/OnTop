@@ -113,6 +113,14 @@
    <url-pattern>/tomcat.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TomcatPfadServlet</servlet-name>
+  <servlet-class>common.TomcatPfadServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatPfadServlet</servlet-name>
+   <url-pattern>/tomcatpfad.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TomcatIPServlet</servlet-name>
   <servlet-class>common.TomcatIPServlet</servlet-class>
  </servlet>

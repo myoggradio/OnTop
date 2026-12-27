@@ -17,6 +17,7 @@
 <div id="mitte">
 <p>
 Zur ausgew&auml;hlten IP-Adresse werden alle Aufrufe angezeigt. Zu sehen sind neben dem Pfad im Tomcat Datum, Dauer in Millisekunden, IP-Adresse und Status Code.
+Anklickbar ist der Pfad. Es werden alle Aufrufe des Tages zu diesem Pfad angezeigt.
 </p>
 </div>
 <div id="meldung">
