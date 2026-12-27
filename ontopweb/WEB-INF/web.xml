@@ -17,6 +17,14 @@
    <url-pattern>/kurvetageswerte.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>KurveSammelnStundeMinuteServlet</servlet-name>
+  <servlet-class>common.KurveSammelnStundeMinuteServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveSammelnStundeMinuteServlet</servlet-name>
+   <url-pattern>/kurvesammelnstundeminute.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>KurveSammelnSummiertServlet</servlet-name>
   <servlet-class>common.KurveSammelnSummiertServlet</servlet-class>
  </servlet>
