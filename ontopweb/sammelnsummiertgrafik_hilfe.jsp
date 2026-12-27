@@ -17,6 +17,7 @@
 <div id="mitte">
 <p>
 Dies ist ein Torten Diagramm, das den Anteil der Benutzer am CPU Verbrauch darstellt.
+Die Anzahl der Benutzer ist auf sieben beschr&auml;nkt.
 </p>
 </div>
 <div id="meldung">

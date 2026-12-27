@@ -817,7 +817,7 @@ public class Postgresql
         sql += " where substring(datum,0,11) = ?";
         sql += " and substring(datum,13,2) = ?";
         sql += " group by ip";
-        sql += " order by ip";
+        sql += " order by sum(dauer) desc";
         try 
         {
             stmt = con.prepareStatement(sql);
@@ -838,7 +838,7 @@ public class Postgresql
         } 
         catch (Exception e) 
         {
-            protokol.write("Postgresql:selectTomcatInterval:Exception:");
+            protokol.write("Postgresql:selectTomcatIP:Exception:");
             protokol.write(e.toString());
         }
         return erg;

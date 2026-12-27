@@ -17,6 +17,7 @@
 <div id="mitte">
 <p>
 Im angezeigten Tortendiagramm sieht man sofort welcher Benutzer die meiste CPU Zeit über alle gesammelten Intervalle verbraucht hat. Es sind die Summe der CPU aller gesammelter Intervalle aufgeschl&uuml;sselt nach Benutzer.
+Die Anzahl der Benutzer ist auf sieben beschr&auml;nkt.
 </p>
 </div>
 <div id="meldung">

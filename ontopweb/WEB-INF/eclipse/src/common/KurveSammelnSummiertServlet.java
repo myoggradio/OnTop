@@ -33,8 +33,11 @@ public class KurveSammelnSummiertServlet extends HttpServlet
     	{
     		@SuppressWarnings("rawtypes")
 			DefaultPieDataset dataset = new DefaultPieDataset<>();
+    		int anz = 0;
   	    	for (int i=0;i<saetze.size();i++)
 	    	{
+  	    		anz++;
+  	    		if (anz > Parameter.maxpiechart) break;
 	    		SatzSammeln satz = saetze.get(i);
 	    		double dcpu = satz.getCpu();
 	    		int anzahl = satz.getAnzahl();

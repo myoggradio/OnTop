@@ -17,6 +17,7 @@
 <div id="mitte">
 <p>
 In der angezeigten Tortengrafik ist f&uuml;r jede IP-Adresse im Stundenintervall die Dauer aufgetragen.
+Die Anzahl der IP-Adressen ist auf sieben beschr&auml;nkt.
 </p>
 </div>
 <div id="meldung">

@@ -30,8 +30,11 @@ public class KurveTomcatIPServlet extends HttpServlet
     	{
     		@SuppressWarnings("rawtypes")
 			DefaultPieDataset dataset = new DefaultPieDataset<>();
+    		int anzahl = 0;
   	    	for (int i=0;i<saetze.size();i++)
 	    	{
+  	    		anzahl++;
+  	    		if (anzahl > Parameter.maxpiechart) break;
 	    		SatzTomcatraw satz = saetze.get(i);
 	    		int dauer = satz.getDauer();
 	    		String ip = satz.getIp();
