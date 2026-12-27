@@ -58,6 +58,64 @@ public class Postgresql
     		protokol.write(e.toString());
     	}
     }
+    public String vacuum()
+    {
+    	String erg = "";
+    	if (con == null) connect();
+    	String sql1 = "vacuum sammeln";
+    	String sql2 = "vacuum tageswerte";
+    	String sql3 = "vacuum cpuraw";
+    	String sql4 = "vacuum tomcatraw";
+        try 
+        {
+        	stmt = con.prepareStatement(sql1);
+            stmt.executeUpdate();
+          	stmt = con.prepareStatement(sql2);
+            stmt.executeUpdate();
+          	stmt = con.prepareStatement(sql3);
+            stmt.executeUpdate();
+          	stmt = con.prepareStatement(sql4);
+            stmt.executeUpdate();
+            stmt.close();
+            erg = "vacuum fuer alle Tabellen durchgefuehrt";
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgres:vacuum:Exception:");
+            protokol.write(e.toString());
+            erg = e.toString();
+        }
+        return erg;
+    }
+    public String reindex()
+    {
+    	String erg = "";
+    	if (con == null) connect();
+    	String sql1 = "reindex table sammeln";
+    	String sql2 = "reindex table tageswerte";
+    	String sql3 = "reindex table cpuraw";
+    	String sql4 = "reindex table tomcatraw";
+        try 
+        {
+        	stmt = con.prepareStatement(sql1);
+            stmt.executeUpdate();
+          	stmt = con.prepareStatement(sql2);
+            stmt.executeUpdate();
+          	stmt = con.prepareStatement(sql3);
+            stmt.executeUpdate();
+          	stmt = con.prepareStatement(sql4);
+            stmt.executeUpdate();
+            stmt.close();
+            erg = "reindex fuer alle Tabellen durchgefuehrt";
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgres:reindex:Exception:");
+            protokol.write(e.toString());
+            erg = e.toString();
+        }
+        return erg;
+    }
     public String TageswerteAktualisieren()
     {
     	String erg = "";

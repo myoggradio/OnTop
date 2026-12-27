@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <web-app>
  <servlet>
+  <servlet-name>VacuumServlet</servlet-name>
+  <servlet-class>common.VacuumServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>VacuumServlet</servlet-name>
+   <url-pattern>/vacuum.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
+  <servlet-name>ReindexServlet</servlet-name>
+  <servlet-class>common.ReindexServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>ReindexServlet</servlet-name>
+   <url-pattern>/reindex.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>KurveServlet</servlet-name>
   <servlet-class>common.KurveServlet</servlet-class>
  </servlet>
