@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 03oeICF04bFOZRbfxV4Mqy1EMcCOXtHbfDounhXHXbAA5vzYfxhXFoaO0tiFNDT
+\restrict U7e2vtYvLrcsGru0bzi1K6Di63QgNxtJvqsk7pK06nZSVFtUPX4oj1Q2kn3XtGM
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -74,7 +74,8 @@ CREATE TABLE public.tomcatraw (
     dauer integer NOT NULL,
     pfad character varying(255) NOT NULL,
     ip character varying(255),
-    status integer
+    status integer,
+    cpu integer DEFAULT 0
 );
 
 
@@ -133,5 +134,5 @@ GRANT ALL ON TABLE public.tomcatraw TO ontop;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 03oeICF04bFOZRbfxV4Mqy1EMcCOXtHbfDounhXHXbAA5vzYfxhXFoaO0tiFNDT
+\unrestrict U7e2vtYvLrcsGru0bzi1K6Di63QgNxtJvqsk7pK06nZSVFtUPX4oj1Q2kn3XtGM
 

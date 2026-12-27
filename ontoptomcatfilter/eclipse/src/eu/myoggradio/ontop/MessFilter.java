@@ -1,5 +1,7 @@
 package eu.myoggradio.ontop;
 import java.io.IOException;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -23,13 +25,17 @@ public class MessFilter implements Filter
 			String pfad = hrequest.getContextPath() + hrequest.getServletPath();
 			String ip = "";
 			if (sammelnip) ip = hrequest.getRemoteAddr();
+			ThreadMXBean bean = ManagementFactory.getThreadMXBean();
+			long startcpu = bean.getCurrentThreadCpuTime();
 			long anfang = System.currentTimeMillis();
 			chain.doFilter(request, response);  
 			long ende = System.currentTimeMillis();
+			long endcpu = bean.getCurrentThreadCpuTime();
+			long cpu = (endcpu - startcpu) / 1000000; // in Millisekunden
 			long dauer = ende - anfang;
 			HttpServletResponse hresponse = (HttpServletResponse) response;
 			int status = hresponse.getStatus();
-			if (dauer >= minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer,pfad,ip,status);
+			if (dauer >= minmillis) postgres.insertTomcatRaw(df.format(new Date()),(int)dauer,pfad,ip,status,(int)cpu);
 		}
 		catch (Exception e)
 		{
