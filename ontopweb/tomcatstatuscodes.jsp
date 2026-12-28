@@ -19,14 +19,14 @@
  <img src="MyOggRadio.png" width="184" height="86"/>
 </div>
 <div id="mitte">
-<form action="tomcatstauscodes.do">
+<form action="tomcatstatuscodes.do">
     <label for="datum">Datum JJJJ-MM-TT</label> 
     <input type="text" name="datum" id="datum" maxlength="10" value="<% out.println(datum); %>">
     <button type="submit">Senden</button>
 </form>
 <table>
 <%
- out.println("<tr><th>Status Code</th><th>Datum</th><th>SUM(Dauer)</th><th>Anzahl</th><th></th></tr>");
+ out.println("<tr><th>Status Code</th><th>Datum</th><th>SUM(Dauer)</th><th>SUM(CPU)</th><th>Anzahl</th><th></th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
@@ -37,6 +37,8 @@
   out.println("<td>" + datu + "</td>");
   int dauer = satz.getDauer();
   out.println("<td>" + dauer + "</td>");
+  int cpu = satz.getCpu();
+  out.println("<td>" + cpu + "</td>");
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   out.println("</tr>");

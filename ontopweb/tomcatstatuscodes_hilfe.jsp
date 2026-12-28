@@ -16,7 +16,7 @@
 </div>
 <div id="mitte">
 <p>
-F&uuml;r den &uuml;ber das Formular eingestellte Datum werden pro Status Code die Anzahl und Summe der Dauer &uuml;ber einen Tag in Tabellenform angezeigt.
+F&uuml;r den &uuml;ber das Formular eingestellte Datum werden pro Status Code die Anzahl, die Summe der Dauer und Summe der CPU Zeit &uuml;ber einen Tag in Tabellenform angezeigt.
 </p>
 </div>
 <div id="meldung">
