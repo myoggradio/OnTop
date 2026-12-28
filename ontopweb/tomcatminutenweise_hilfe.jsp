@@ -17,7 +17,7 @@
 <div id="mitte">
 <p>
 Die Stunde wird jetzt nach Minuten aufgeschl&uuml;sselt.
-Zu sehen sind pro Minute die Summe der Dauer in Millisekunden sowie die Anzahl Aufrufe.
+Zu sehen sind pro Minute die Summe der Dauer in Millisekunden, die Summe der CPU in Millisekunden sowie die Anzahl Aufrufe.
 Es werden nur Minuten angezeigt f&uuml;r die auch Aufrufe da sind.
 </p>
 </div>

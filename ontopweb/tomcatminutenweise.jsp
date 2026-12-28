@@ -21,7 +21,7 @@
 <div id="mitte">
 <table>
 <%
- out.println("<tr><th>Datum(Stunde:Minute)</th><th>SUM(Dauer)</th><th>Anzahl</th><th></th></tr>");
+ out.println("<tr><th>Datum(Stunde:Minute)</th><th>SUM(Dauer)</th><th>SUM(CPU)</th><th>Anzahl</th><th></th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
@@ -30,6 +30,8 @@
   out.println("<td>" + datu + "</a></td>");
   int dauer = satz.getDauer();
   out.println("<td>" + dauer + "</td>");
+  int cpu = satz.getCpu();
+  out.println("<td>" + cpu + "</td>");
   int anzahl = satz.getAnzahl();
   out.println("<td><a href=\"tomcatintervalminute.do?minute=" + datu + "&datum=" + datum + "\">" + anzahl + "</a></td>");
   out.println("</tr>");

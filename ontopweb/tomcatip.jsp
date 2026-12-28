@@ -22,7 +22,7 @@
 <div id="mitte">
 <table>
 <%
- out.println("<tr><th>Datum</th><th>Dauer</th><th>Anzahl</th><th>IP-Adresse</th></tr>");
+ out.println("<tr><th>Datum</th><th>Dauer</th><th>CPU</th><th>Anzahl</th><th>IP-Adresse</th></tr>");
  for (int i=0;i<saetze.size();i++)
  {
   out.println("<tr>");
@@ -31,6 +31,8 @@
   out.println("<td>" + datu + "</td>");
   int dauer = satz.getDauer();
   out.println("<td>" + dauer + "</td>");
+  int cpu = satz.getCpu();
+  out.println("<td>" + cpu + "</td>");
   int anzahl = satz.getAnzahl();
   out.println("<td>" + anzahl + "</td>");
   String ip = satz.getIp();

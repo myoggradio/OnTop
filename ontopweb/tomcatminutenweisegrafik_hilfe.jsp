@@ -18,7 +18,7 @@
 <p>
 Es wird ein Balkendiagramm angezeigt.
 Auf der X-Achse sind die Minuten aufgetragen.
-Auf der Y-Achse die gesamte Dauer in Millisekunden pro Minutenintervall.
+Auf der Y-Achse die gesamte Dauer in Millisekunden sowie die gesamte CPU Zeit in Millisekunden pro Minutenintervall.
 </p>
 </div>
 <div id="meldung">

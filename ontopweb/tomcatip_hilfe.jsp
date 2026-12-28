@@ -16,7 +16,7 @@
 </div>
 <div id="mitte">
 <p>
-Hier sieht man nach IP-Adresse aufgeschl&uuml;sselt die Stunde(Datum), die Dauer in Millisekunden und die Anzahl Aufrufe.
+Hier sieht man nach IP-Adresse aufgeschl&uuml;sselt die Stunde(Datum), die Dauer in Millisekunden, die CPU Zeit in Millisekunden und die Anzahl Aufrufe.
 Anklickbar ist die IP-Adresse.
 Dies f&uuml;hrt zur Detail Anzeige aller Aufrufe dieser IP-Adresse.
 </p>

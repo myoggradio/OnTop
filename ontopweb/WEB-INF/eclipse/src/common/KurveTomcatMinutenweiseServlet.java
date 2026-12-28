@@ -34,14 +34,16 @@ public class KurveTomcatMinutenweiseServlet extends HttpServlet
 	    	{
 	    		SatzTomcatraw satz = saetze.get(i);
 	    		double ddauer = satz.getDauer();
+	    		double dcpu = satz.getCpu();
 	    		String sdatum = satz.getDatum();
 	    		String[] worte = sdatum.split(":");
-	    		cpu.addValue(ddauer,worte[0],worte[1]);
+	    		cpu.addValue(ddauer,"Dauer",worte[1]);
+	    		cpu.addValue(dcpu,"CPU",worte[1]);
 	    	}
   	    	JFreeChart barChart = ChartFactory.createBarChart(
   	    	         "Stunde Minute",           
   	    	         "Minute",            
-  	    	         "CPU",            
+  	    	         "Dauer/CPU",            
   	    	         cpu,          
   	    	         PlotOrientation.VERTICAL,           
   	    	         true, true, false);
