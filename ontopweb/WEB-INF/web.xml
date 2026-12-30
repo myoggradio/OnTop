@@ -193,6 +193,14 @@
    <url-pattern>/tomcatdetail.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TomcatStatusDetailServlet</servlet-name>
+  <servlet-class>common.TomcatStatusDetailServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatStatusDetailServlet</servlet-name>
+   <url-pattern>/tomcatstatusdetail.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TageswerteAktualisierenServlet</servlet-name>
   <servlet-class>common.TageswerteAktualisierenServlet</servlet-class>
  </servlet>
