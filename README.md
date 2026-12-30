@@ -18,8 +18,8 @@ TOP ohne Anpassungen
 (B) Postgresql
 Als erstes ist der Postgresql Teil zu erledigen.
 Es muss eine Datenbank namens ontop angelegt werden.
-Die Tabellen aus ontop.ddl sind anzulegen.
-Der Datenbank User ontop ist anzulegen, der diese Tabellen lesen und schreiben muss.
+Der Datenbank User ontop ist anzulegen.
+ontop.ddl ist auszufuehren.
 (C) Sammel Task
 start.ini ist anzupassen.
 ppasswort ist das Passwort des Postgresql User.
@@ -42,5 +42,4 @@ web.xml ist in /var/lib/tomcat10/conf/web.xml einzubauen
 context.xml ist in /var/lib/tomcat10/conf/context.xml einzubauen
 Tomcat ist neu zu starten
 
-In der Webanwendungen ist auf der Startseite eine Hilfe verfuegbar.
-
+In der Webanwendungen ist auf jeder Seite eine Hilfe verfuegbar.
