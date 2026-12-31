@@ -121,6 +121,14 @@
    <url-pattern>/tomcat.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TomcatStatusStundenweiseServlet</servlet-name>
+  <servlet-class>common.TomcatStatusStundenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatStatusStundenweiseServlet</servlet-name>
+   <url-pattern>/tomcatstatusstundenweise.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TomcatPfadServlet</servlet-name>
   <servlet-class>common.TomcatPfadServlet</servlet-class>
  </servlet>

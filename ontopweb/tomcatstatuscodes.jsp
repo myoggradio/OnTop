@@ -34,7 +34,7 @@
   int status = satz.getStatus();
   out.println("<td>" + status + "</td>");
   String datu = satz.getDatum();
-  out.println("<td>" + datu + "</td>");
+  out.println("<td><a href=\"tomcatstatusstundenweise.do?status=" + status + "&datum=" + datu + "\">" + datu + "</a></td>");
   int dauer = satz.getDauer();
   out.println("<td>" + dauer + "</td>");
   int cpu = satz.getCpu();
