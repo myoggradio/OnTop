@@ -81,6 +81,14 @@
    <url-pattern>/kurvetomcatstundenweise.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>KurveTomcatStatusStundenweiseServlet</servlet-name>
+  <servlet-class>common.KurveTomcatStatusStundenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveTomcatStatusStundenweiseServlet</servlet-name>
+   <url-pattern>/kurvetomcatstatusstundenweise.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>KurveTomcatStatusCodesServlet</servlet-name>
   <servlet-class>common.KurveTomcatStatusCodesServlet</servlet-class>
  </servlet>
