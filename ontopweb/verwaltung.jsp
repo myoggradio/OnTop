@@ -18,6 +18,7 @@
 <a href="tageswerteaktualisieren.do">Tageswerte aktualisieren (f&uuml;r ungeduldige)</a><br/>
 <a href="vacuum.do">Vacuum f&uuml;r Tabellen durchf&uuml;hren</a><br/>
 <a href="reindex.do">Reindex f&uuml;r Tabellen durchf&uuml;hren</a><br/>
+<a href="statistiken.do">Statistiken</a><br/>
 </div>
 <div id="meldung">
  <a href="impressum.jsp">Impressum</a>#<a href="verwaltung_hilfe.jsp">Hilfe</a>

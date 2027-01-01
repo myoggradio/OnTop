@@ -58,6 +58,68 @@ public class Postgresql
     		protokol.write(e.toString());
     	}
     }
+    public String statistiken()
+    {
+    	String erg = "";
+    	if (con == null) connect();
+    	long anz1 = 0;
+    	long anz2 = 0;
+    	long anz3 = 0;
+    	long anz4 = 0;
+    	String sql1 = "select count(*) from sammeln";
+    	String sql2 = "select count(*) from tageswerte";
+    	String sql3 = "select count(*) from cpuraw";
+    	String sql4 = "select count(*) from tomcatraw";
+        try 
+        {
+            PreparedStatement stmt1 = con.prepareStatement(sql1);
+            ResultSet rs1 = stmt1.executeQuery();
+            while (rs1.next())
+            {
+            	anz1 = rs1.getLong(1);
+            }
+            rs1.close();
+            stmt1.close();
+            erg += "Anzahl S&auml;tze sammeln: " + anz1 + "<br/>";
+            //
+            PreparedStatement stmt2 = con.prepareStatement(sql2);
+            ResultSet rs2 = stmt2.executeQuery();
+            while (rs2.next())
+            {
+            	anz2 = rs2.getLong(1);
+            }
+            rs2.close();
+            stmt2.close();
+            erg += "Anzahl S&auml;tze tageswerte: " + anz2 + "<br/>";
+            //
+            PreparedStatement stmt3 = con.prepareStatement(sql3);
+            ResultSet rs3 = stmt3.executeQuery();
+            while (rs3.next())
+            {
+            	anz3 = rs3.getLong(1);
+            }
+            rs3.close();
+            stmt3.close();
+            erg += "Anzahl S&auml;tze cpuraw: " + anz3 + "<br/>";
+            //
+            PreparedStatement stmt4 = con.prepareStatement(sql4);
+            ResultSet rs4 = stmt4.executeQuery();
+            while (rs4.next())
+            {
+            	anz4 = rs4.getLong(1);
+            }
+            rs4.close();
+            stmt4.close();
+            erg += "Anzahl S&auml;tze tomcatraw: " + anz4 + "<br/>";
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:statistiken:Exception:");
+            protokol.write(e.toString());
+            erg = e.toString();
+        }
+        return erg;
+    }
     public String vacuum()
     {
     	String erg = "";

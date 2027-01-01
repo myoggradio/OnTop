@@ -9,6 +9,14 @@
    <url-pattern>/vacuum.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>StatistikenServlet</servlet-name>
+  <servlet-class>common.StatistikenServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>StatistikenServlet</servlet-name>
+   <url-pattern>/statistiken.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>ReindexServlet</servlet-name>
   <servlet-class>common.ReindexServlet</servlet-class>
  </servlet>
