@@ -34,7 +34,7 @@
   int cpu = satz.getCpu();
   out.println("<td>" + cpu + "</td>");
   int anzahl = satz.getAnzahl();
-  out.println("<td>" + anzahl + "</td>");
+  out.println("<td><a href=\"tomcatstatusstundenweisedetail.do?stunde=" + datu + "\">" + anzahl + "</a></td>");
   out.println("</tr>");
  }
 %>

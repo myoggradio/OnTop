@@ -209,6 +209,22 @@
    <url-pattern>/tomcatstatuscodes.do</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>TomcatStatusMinutenweiseDetailServlet</servlet-name>
+  <servlet-class>common.TomcatStatusMinutenweiseDetailServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatStatusMinutenweiseDetailServlet</servlet-name>
+   <url-pattern>/tomcatstatusminutenweisedetail.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
+  <servlet-name>TomcatStatusStundenweiseDetailServlet</servlet-name>
+  <servlet-class>common.TomcatStatusStundenweiseDetailServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatStatusStundenweiseDetailServlet</servlet-name>
+   <url-pattern>/tomcatstatusstundenweisedetail.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>TomcatMinutenweiseServlet</servlet-name>
   <servlet-class>common.TomcatMinutenweiseServlet</servlet-class>
  </servlet>

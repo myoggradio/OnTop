@@ -1092,6 +1092,86 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzTomcatraw> selectTomcatStatusMinutenweiseDetail(int status,String datum,String stunde,String minute) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
+        ResultSet rs = null;
+        String sql = "Select datum,dauer,ip,pfad,status,cpu";
+        sql += " from tomcatraw";
+        sql += " where substring(datum,0,11) = ?";
+        sql += " and status = ?";
+        sql += " and substring(datum,13,2) = ?";
+        sql += " and substring(datum,16,2) = ?";
+        sql += " order by datum desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setString(1,datum);
+            stmt.setInt(2,status);
+            stmt.setString(3, stunde);
+            stmt.setString(4, minute);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTomcatraw satz = new SatzTomcatraw();
+            	satz.setDatum(rs.getString(1));
+            	satz.setDauer(rs.getInt(2));
+            	satz.setIp(rs.getString(3));
+            	satz.setPfad(rs.getString(4));
+            	satz.setStatus(rs.getInt(5));
+            	satz.setCpu(rs.getInt(6));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTomcatStatusMinutenweiseDetail:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
+    public ArrayList<SatzTomcatraw> selectTomcatStatusStundenweiseDetail(int status,String datum,String stunde) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
+        ResultSet rs = null;
+        String sql = "Select datum,dauer,ip,pfad,status,cpu";
+        sql += " from tomcatraw";
+        sql += " where substring(datum,0,11) = ?";
+        sql += " and status = ?";
+        sql += " and substring(datum,13,2) = ?";
+        sql += " order by datum desc";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setString(1,datum);
+            stmt.setInt(2,status);
+            stmt.setString(3, stunde);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTomcatraw satz = new SatzTomcatraw();
+            	satz.setDatum(rs.getString(1));
+            	satz.setDauer(rs.getInt(2));
+            	satz.setIp(rs.getString(3));
+            	satz.setPfad(rs.getString(4));
+            	satz.setStatus(rs.getInt(5));
+            	satz.setCpu(rs.getInt(6));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTomcatStatusStundenweiseDetail:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzTomcatraw> selectTomcatPfad(String datum,String pfad) 
     {
     	if (con == null) connect();
