@@ -833,6 +833,44 @@ public class Postgresql
         }
         return erg;
     }
+    public ArrayList<SatzTomcatraw> selectTomcatStatusMinutenweise(String datum,String stunde,int status) 
+    {
+    	if (con == null) connect();
+    	ArrayList<SatzTomcatraw> erg = new ArrayList<SatzTomcatraw>();
+        ResultSet rs = null;
+        String sql = "Select count(*),substring(datum,16,2),sum(dauer),sum(cpu)";
+        sql += " from tomcatraw";
+        sql += " where substring(datum,0,11) = ?";
+        sql += " and status = ?";
+        sql += " and substring(datum,13,2) = ?";
+        sql += " group by substring(datum,16,2)";
+        sql += " order by substring(datum,16,2)";
+        try 
+        {
+            stmt = con.prepareStatement(sql);
+            stmt.setString(1,datum);
+            stmt.setInt(2,status);
+            stmt.setString(3,stunde);
+            rs = stmt.executeQuery();
+            while (rs.next())
+            {
+            	SatzTomcatraw satz = new SatzTomcatraw();
+            	satz.setAnzahl(rs.getInt(1));
+            	satz.setDauer(rs.getInt(3));
+            	satz.setDatum(rs.getString(2));
+            	satz.setCpu(rs.getInt(4));
+            	erg.add(satz);
+            }
+            rs.close();
+            stmt.close();
+        } 
+        catch (Exception e) 
+        {
+            protokol.write("Postgresql:selectTomcatStatusMinutenweise:Exception:");
+            protokol.write(e.toString());
+        }
+        return erg;
+    }
     public ArrayList<SatzTomcatraw> selectTomcatStatusCodes(String datum) 
     {
     	if (con == null) connect();

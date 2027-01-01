@@ -97,6 +97,14 @@
    <url-pattern>/kurvetomcatstatuscodes.png</url-pattern>
  </servlet-mapping>
  <servlet>
+  <servlet-name>KurveTomcatStatusMinutenweiseServlet</servlet-name>
+  <servlet-class>common.KurveTomcatStatusMinutenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>KurveTomcatStatusMinutenweiseServlet</servlet-name>
+   <url-pattern>/kurvetomcatstatusminutenweise.png</url-pattern>
+ </servlet-mapping>
+ <servlet>
   <servlet-name>KurveTomcatMinutenweiseServlet</servlet-name>
   <servlet-class>common.KurveTomcatMinutenweiseServlet</servlet-class>
  </servlet>
@@ -135,6 +143,14 @@
  <servlet-mapping>
    <servlet-name>TomcatStatusStundenweiseServlet</servlet-name>
    <url-pattern>/tomcatstatusstundenweise.do</url-pattern>
+ </servlet-mapping>
+ <servlet>
+  <servlet-name>TomcatStatusMinutenweiseServlet</servlet-name>
+  <servlet-class>common.TomcatStatusMinutenweiseServlet</servlet-class>
+ </servlet>
+ <servlet-mapping>
+   <servlet-name>TomcatStatusMinutenweiseServlet</servlet-name>
+   <url-pattern>/tomcatstatusminutenweise.do</url-pattern>
  </servlet-mapping>
  <servlet>
   <servlet-name>TomcatPfadServlet</servlet-name>
