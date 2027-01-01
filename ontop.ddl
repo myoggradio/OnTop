@@ -67,6 +67,44 @@ ALTER TABLE public.tageswerte OWNER TO postgres;
 
 --
 -- Name: tomcatraw; Type: TABLE; Schema: public; Owner: postgres
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 --
 
 CREATE TABLE public.tomcatraw (
