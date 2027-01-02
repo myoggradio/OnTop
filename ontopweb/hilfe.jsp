@@ -54,7 +54,7 @@ cpu double - Der gesamte CPU Verbrauch im vergangenen Intervall.<br/>
 Die Felder der Tabelle sind:<br/>
 zeit date - Das Tagesdatum der zusammengefassten Datens&auml;tze.<br/>
 anzahl integer - Die Anzahl der zusammengefassten Eintr&aumlge aus sammeln.<br/>
-cpu double - Die Summe der zusammengefassten Eint&auml;ge.<br/>
+cpu double - Der Durchschnitt der zusammengefassten Eint&auml;ge.<br/>
 benutzer char(8) - Der Linux Benutzer wird nicht &uuml;ber mehrere Benutzer zusammengefasst.<br/>
 befehl varchar(255) - Ebenfalls nicht zusamengefasst.<br/> 
 </p>
