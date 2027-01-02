@@ -11,6 +11,7 @@
  int tageminus = 0;
  Object obj = session.getAttribute("sammelntageminus");
  if (obj != null) tageminus = (int)obj;
+ String sammelnsummiertdatum = (String)session.getAttribute("sammelnsummiertdatum");
 %>
 <body>
 <div id="kopf" class="center">
@@ -24,7 +25,7 @@
 <form action="sammelnsummiert.do">
     <label for="tage">Heute - </label> 
     <input type="text" name="tage" id="tage" maxlength="4" value="<% out.println("" + tageminus); %>">
-    <button type="submit">Senden</button>
+    <button type="submit">Senden</button><% out.println(" " + sammelnsummiertdatum); %>
 </form>
 <table>
 <%
