@@ -1,5 +1,8 @@
 package common;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,7 +21,12 @@ public class CpuGrafischServlet extends HttpServlet
     	if (tage == null) tage = "0";
     	if (tage.contentEquals("")) tage = "0";
     	int tageminus = Integer.parseInt(tage);
+    	LocalDate jetzt = LocalDate.now();
+    	LocalDate  dann = jetzt.minusDays(tageminus);
+    	DateTimeFormatter deFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    	String datum = dann.format(deFormatter); 
      	session.setAttribute("grafischtageminus",tageminus);
+     	session.setAttribute("cpudatum",datum);
    	   	resp.sendRedirect("cpugrafisch.jsp");
     }
     @Override

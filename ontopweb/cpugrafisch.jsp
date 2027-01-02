@@ -10,6 +10,7 @@
  int tageminus = 0;
  Object obj = session.getAttribute("grafischtageminus");
  if (obj != null) tageminus = (int)obj;
+ String cpudatum = (String)session.getAttribute("cpudatum");
 %>
 <body>
 <div id="kopf" class="center">
@@ -23,7 +24,7 @@
 <form action="cpugrafisch.do">
     <label for="tage">Heute - </label> 
     <input type="text" name="grafischtageminus" id="grafischtageminus" maxlength="4" value="<% out.println("" + tageminus); %>">
-    <button type="submit">Senden</button>
+    <button type="submit">Senden</button><% out.println(" " + cpudatum); %>
 </form>
 <img src="kurve.png">
 </div>
